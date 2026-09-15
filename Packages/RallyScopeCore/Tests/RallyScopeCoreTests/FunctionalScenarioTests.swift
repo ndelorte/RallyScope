@@ -168,10 +168,16 @@ final class FunctionalScenarioTests: XCTestCase {
         expectEqual(state.setsWonA, 1)
         expectEqual(state.currentSetGamesA, 2)
         expectEqual(state.gamePointsA, 2)
-        // A stray point recorded after retirement (a UI bug, say) must not be
-        // accepted by the app layer even though the pure engine has no concept
-        // of retirement — that's why lifecycle is checked independently.
-        expectFalse(lifecycle.acceptsNewPoints && ScoringEngine.canRecordPoint(setup: setup, existingPoints: points) == false)
+        // The pure engine has no concept of retirement — from its
+        // perspective the match isn't decided (A leads 1 set to 0, hasn't
+        // reached match point), so `canRecordPoint` says yes. Blocking a
+        // stray point recorded after retirement (a UI bug, say) is
+        // therefore entirely `lifecycle.acceptsNewPoints`'s job (already
+        // asserted false above), not something the engine enforces on its
+        // own — this asserts that split responsibility explicitly instead
+        // of a tautological `false && X` that passed regardless of what
+        // `canRecordPoint` returned.
+        expectTrue(ScoringEngine.canRecordPoint(setup: setup, existingPoints: points), "the engine alone doesn't know the match was retired")
     }
 
     func test_scenario11_firstSecondServeAndDoubleFaultMix() {
