@@ -8,6 +8,7 @@ struct MatchesListView: View {
     @Query private var playerEntities: [PlayerEntity]
 
     @State private var isPresentingNewMatch = false
+    @State private var deleteErrorMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -44,6 +45,7 @@ struct MatchesListView: View {
             .sheet(isPresented: $isPresentingNewMatch) {
                 NewMatchView()
             }
+            .persistenceErrorAlert($deleteErrorMessage)
         }
     }
 
@@ -87,7 +89,11 @@ struct MatchesListView: View {
         for index in offsets {
             modelContext.delete(matches[index])
         }
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            deleteErrorMessage = "No se pudo eliminar el partido: \(error.localizedDescription)"
+        }
     }
 }
 

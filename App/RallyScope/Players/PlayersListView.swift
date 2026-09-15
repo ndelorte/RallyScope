@@ -8,6 +8,7 @@ struct PlayersListView: View {
 
     @State private var editingPlayer: PlayerEntity?
     @State private var isPresentingNewPlayer = false
+    @State private var deleteErrorMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -47,6 +48,7 @@ struct PlayersListView: View {
             .sheet(item: $editingPlayer) { player in
                 PlayerEditView(player: player)
             }
+            .persistenceErrorAlert($deleteErrorMessage)
         }
     }
 
@@ -79,7 +81,11 @@ struct PlayersListView: View {
         for index in offsets {
             modelContext.delete(players[index])
         }
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            deleteErrorMessage = "No se pudo eliminar el jugador: \(error.localizedDescription)"
+        }
     }
 }
 

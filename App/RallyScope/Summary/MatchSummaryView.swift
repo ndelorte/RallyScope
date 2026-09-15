@@ -13,6 +13,7 @@ struct MatchSummaryView: View {
     @State private var isExportingJSON = false
     @State private var isExportingCSV = false
     @State private var exportedFileURL: IdentifiableURL?
+    @State private var exportErrorMessage: String?
 
     private var state: MatchState { match.state }
     private var stats: MatchStatistics { match.statistics }
@@ -32,6 +33,7 @@ struct MatchSummaryView: View {
         .sheet(item: $exportedFileURL) { wrapper in
             ShareSheet(items: [wrapper.url])
         }
+        .persistenceErrorAlert($exportErrorMessage)
     }
 
     private var statTable: some View {
@@ -87,22 +89,31 @@ struct MatchSummaryView: View {
     private func share() {
         let renderer = ImageRenderer(content: ShareCard(match: match, players: players))
         renderer.scale = UIScreen.main.scale
-        guard let image = renderer.uiImage else { return }
+        guard let image = renderer.uiImage else {
+            exportErrorMessage = "No se pudo generar la imagen para compartir."
+            return
+        }
         shareImage = image
-        if let url = try? MatchExporter.writeTemporaryPNG(image) {
-            exportedFileURL = IdentifiableURL(url: url)
+        do {
+            exportedFileURL = IdentifiableURL(url: try MatchExporter.writeTemporaryPNG(image))
+        } catch {
+            exportErrorMessage = "No se pudo generar el PNG: \(error.localizedDescription)"
         }
     }
 
     private func exportJSON() {
-        if let url = try? MatchExporter.writeJSON(match: match) {
-            exportedFileURL = IdentifiableURL(url: url)
+        do {
+            exportedFileURL = IdentifiableURL(url: try MatchExporter.writeJSON(match: match))
+        } catch {
+            exportErrorMessage = "No se pudo exportar el JSON: \(error.localizedDescription)"
         }
     }
 
     private func exportCSV() {
-        if let url = try? MatchExporter.writeCSV(match: match, players: players) {
-            exportedFileURL = IdentifiableURL(url: url)
+        do {
+            exportedFileURL = IdentifiableURL(url: try MatchExporter.writeCSV(match: match, players: players))
+        } catch {
+            exportErrorMessage = "No se pudo exportar el CSV: \(error.localizedDescription)"
         }
     }
 }

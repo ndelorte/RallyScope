@@ -236,8 +236,13 @@ struct NewMatchView: View {
         }
         let match = MatchRecord(setup: setup, lifecycle: .walkover(winner: winner), recordingMode: recordingMode)
         modelContext.insert(match)
-        try? modelContext.save()
-        dismiss()
+        do {
+            try modelContext.save()
+            dismiss()
+        } catch {
+            modelContext.delete(match)
+            validationMessage = "No se pudo guardar el walkover: \(error.localizedDescription)"
+        }
     }
 
     private func start() {
@@ -292,7 +297,12 @@ struct NewMatchView: View {
 
         let match = MatchRecord(setup: setup, lifecycle: .inProgress, recordingMode: recordingMode)
         modelContext.insert(match)
-        try? modelContext.save()
-        createdMatch = match
+        do {
+            try modelContext.save()
+            createdMatch = match
+        } catch {
+            modelContext.delete(match)
+            validationMessage = "No se pudo crear el partido: \(error.localizedDescription)"
+        }
     }
 }

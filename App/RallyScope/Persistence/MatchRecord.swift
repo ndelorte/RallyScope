@@ -27,6 +27,12 @@ final class MatchRecord {
     var pointsJSON: Data
     var lifecycleJSON: Data
 
+    /// Set by `MatchRecord+Actions` whenever a mutation's `modelContext.save()`
+    /// fails, so any view displaying this match can surface it (hardening-
+    /// sprint finding #7: persistence failures must never be silent).
+    /// `@Transient` — never part of the persisted schema.
+    @Transient var lastPersistenceError: String?
+
     init(id: UUID = UUID(), setup: MatchSetup, points: [PointRecord] = [], lifecycle: MatchLifecycleState = .draft, recordingMode: RecordingMode = .statistical) {
         self.id = id
         self.createdAt = Date()

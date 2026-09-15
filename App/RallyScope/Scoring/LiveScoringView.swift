@@ -114,6 +114,7 @@ struct LiveScoringView: View {
             Button(sideLabel(.b) + " abandona", role: .destructive) { match.retire(side: .b) }
             Button("Cancelar", role: .cancel) {}
         }
+        .persistenceErrorAlert(Binding(get: { match.lastPersistenceError }, set: { match.lastPersistenceError = $0 }))
         .overlay(alignment: .bottom) {
             if match.lifecycle.isTerminal {
                 completedBanner

@@ -13,6 +13,7 @@ struct CorruptedMatchView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @State private var isShowingDeleteConfirm = false
+    @State private var deleteErrorMessage: String?
 
     var body: some View {
         VStack(spacing: 16) {
@@ -64,11 +65,16 @@ struct CorruptedMatchView: View {
         .confirmationDialog("¿Eliminar este partido dañado?", isPresented: $isShowingDeleteConfirm, titleVisibility: .visible) {
             Button("Eliminar", role: .destructive) {
                 modelContext.delete(match)
-                try? modelContext.save()
-                dismiss()
+                do {
+                    try modelContext.save()
+                    dismiss()
+                } catch {
+                    deleteErrorMessage = "No se pudo eliminar el partido: \(error.localizedDescription)"
+                }
             }
             Button("Cancelar", role: .cancel) {}
         }
+        .persistenceErrorAlert($deleteErrorMessage)
     }
 
     private func label(for field: MatchRecord.CorruptedField) -> String {

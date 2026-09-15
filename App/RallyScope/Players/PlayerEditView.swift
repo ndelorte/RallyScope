@@ -12,6 +12,7 @@ struct PlayerEditView: View {
     @State private var name: String = ""
     @State private var handedness: Handedness = .right
     @State private var isMe: Bool = false
+    @State private var saveErrorMessage: String?
 
     private var isNew: Bool { player == nil }
 
@@ -47,6 +48,7 @@ struct PlayerEditView: View {
                 }
             }
             .onAppear(perform: populate)
+            .persistenceErrorAlert($saveErrorMessage)
         }
     }
 
@@ -78,8 +80,13 @@ struct PlayerEditView: View {
         }
         // Explicit save: SwiftData's autosave is tied to scene-phase
         // notifications and is not guaranteed to run before the process
-        // is actually terminated.
-        try? modelContext.save()
-        dismiss()
+        // is actually terminated. A failure here must not be silent —
+        // the player would otherwise appear saved but vanish on relaunch.
+        do {
+            try modelContext.save()
+            dismiss()
+        } catch {
+            saveErrorMessage = "No se pudo guardar el jugador: \(error.localizedDescription)"
+        }
     }
 }

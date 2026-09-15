@@ -13,8 +13,20 @@ extension MatchRecord {
     /// and relaunched the app found data missing until every mutation here
     /// called this explicitly. Every point recorded during a live match
     /// must survive the app being killed, so we never rely on autosave.
-    private func persist() {
-        try? modelContext?.save()
+    @discardableResult
+    private func persist() -> Bool {
+        do {
+            try modelContext?.save()
+            lastPersistenceError = nil
+            return true
+        } catch {
+            // Never swallow this: the in-memory mutation already applied
+            // (undo, the new point, the lifecycle change, ...), but it may
+            // not survive the app being killed until a save succeeds. The
+            // view layer surfaces `lastPersistenceError` to the user.
+            lastPersistenceError = "No se pudo guardar el partido: \(error.localizedDescription)"
+            return false
+        }
     }
 
     @discardableResult

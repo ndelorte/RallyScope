@@ -12,6 +12,7 @@
 		0717B10A59C3AA44AFCD10CA /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD544F2A4B2E525831CC7BA /* ShareSheet.swift */; };
 		11B60B5787068369CC41FCB4 /* AdditionalFlowsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A032499D87BAF0A7AFDCFB /* AdditionalFlowsUITests.swift */; };
 		1AB751F0CAEC85A52CB70A44 /* MatchExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A649443D48BAAB1ED14FDA85 /* MatchExporterTests.swift */; };
+		283932F8A70FEABF3FB1DEF2 /* PersistenceErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25CE915406F080419ADF973E /* PersistenceErrorAlert.swift */; };
 		2EAEC280215FD3DFD5C882D1 /* DoublesServingSlots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB04F310897E8C172D67669 /* DoublesServingSlots.swift */; };
 		3064BA76DE79AB644C764DF9 /* PersistenceRelaunchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF97046D23CB6E4749735BE /* PersistenceRelaunchUITests.swift */; };
 		3FEF3D309AE19D3792C26491 /* PointHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED94414BC00CDF8C0FCF2468 /* PointHistoryView.swift */; };
@@ -72,6 +73,7 @@
 		21E3F01BA7A742693C376F53 /* FormatOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatOption.swift; sourceTree = "<group>"; };
 		24788E95634AF5313D6B7008 /* RallyScopeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RallyScopeUITests.swift; sourceTree = "<group>"; };
 		25B41BF53F9519B786A8A869 /* MatchRecord+Actions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MatchRecord+Actions.swift"; sourceTree = "<group>"; };
+		25CE915406F080419ADF973E /* PersistenceErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceErrorAlert.swift; sourceTree = "<group>"; };
 		26D8DB58468138797B20A603 /* SummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryCard.swift; sourceTree = "<group>"; };
 		31FFFC157D450306D1C2698B /* SeedScoreDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedScoreDraft.swift; sourceTree = "<group>"; };
 		33458471109CF60935658D4C /* PlayerEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEntity.swift; sourceTree = "<group>"; };
@@ -159,6 +161,7 @@
 		6451AD61805E15BBD7250C55 /* Design */ = {
 			isa = PBXGroup;
 			children = (
+				25CE915406F080419ADF973E /* PersistenceErrorAlert.swift */,
 				AFEBD86D9EB85DEC67D32655 /* Theme.swift */,
 			);
 			path = Design;
@@ -425,6 +428,7 @@
 				6BE46A850813E54FF766C639 /* MatchSummaryView.swift in Sources */,
 				01F0839C23CCF35646818B1F /* MatchesListView.swift in Sources */,
 				D9CA1D91EB06D889B714E4BE /* NewMatchView.swift in Sources */,
+				283932F8A70FEABF3FB1DEF2 /* PersistenceErrorAlert.swift in Sources */,
 				73BCAB505A9A056F1059D19C /* PlayerEditView.swift in Sources */,
 				CE8FC9A8BEF9034641E6EC0D /* PlayerEntity.swift in Sources */,
 				63FAC5DE7E5E29F43BA81A2F /* PlayersListView.swift in Sources */,
