@@ -87,6 +87,8 @@ public enum SeedValidationError: Error, Equatable, Sendable {
     case completedSetNotActuallyWon
     case setRecordedAfterMatchAlreadyDecided
     case currentSetPresentAfterMatchDecided
+    case currentTiebreakAlreadyDecided
+    case currentSetGamesPastTiebreakTrigger
 }
 
 /// Validation helpers for one completed set's score, checked against the
@@ -132,6 +134,25 @@ private enum SeedSetValidation {
         guard winnerPoints >= target else { return false }
         return winByTwo ? (winnerPoints - loserPoints >= 2) : (winnerPoints > loserPoints)
     }
+
+    /// A "current" (still-in-progress) tiebreak score must be non-negative
+    /// and must not *already* satisfy the tiebreak's own win condition —
+    /// otherwise it isn't actually in progress, it's a finished tiebreak
+    /// masquerading as a current one (hardening-sprint finding: this let a
+    /// seed like "6-6, current tiebreak 10-2" through validation, and the
+    /// engine then replayed subsequent points on top of a breaker that was
+    /// already effectively decided, so a real point later in the match
+    /// could be attributed to the wrong side's set win).
+    static func isValidInProgressTiebreak(pointsA: Int, pointsB: Int, target: Int, winByTwo: Bool) -> Bool {
+        guard pointsA >= 0, pointsB >= 0 else { return false }
+        let leader = max(pointsA, pointsB)
+        let diff = abs(pointsA - pointsB)
+        guard leader >= target else { return true }
+        // Reaching the target with less than the required margin (e.g.
+        // 8-7 in a tiebreak to 7, win-by-two) is a legitimate deuce-style
+        // continuation, not a finished tiebreak.
+        return winByTwo ? diff < 2 : false
+    }
 }
 
 extension SeedMatchScore {
@@ -174,14 +195,18 @@ extension SeedMatchScore {
         let resolved = format.resolvedFormat(forSetIndex: setIndex)
 
         switch resolved {
-        case .superTiebreak:
+        case .superTiebreak(let points):
             guard currentSetGamesA == 0, currentSetGamesB == 0 else {
                 return .failure(.tiebreakNotExpectedAtThisScore)
             }
             guard currentGamePointsA == 0, currentGamePointsB == 0, currentGameAdvantage == nil else {
                 return .failure(.bothGameAndTiebreakPresent)
             }
-            if let tb = currentTiebreak, tb.pointsA < 0 || tb.pointsB < 0 { return .failure(.negativeValue) }
+            if let tb = currentTiebreak {
+                guard SeedSetValidation.isValidInProgressTiebreak(pointsA: tb.pointsA, pointsB: tb.pointsB, target: points, winByTwo: true) else {
+                    return .failure(.currentTiebreakAlreadyDecided)
+                }
+            }
 
         case .games(let setFormat):
             let atTrigger = setFormat.tiebreakAtGamesApiece.map { currentSetGamesA == $0 && currentSetGamesB == $0 } ?? false
@@ -190,6 +215,11 @@ extension SeedMatchScore {
                 guard atTrigger else { return .failure(.tiebreakNotExpectedAtThisScore) }
                 guard currentGamePointsA == 0, currentGamePointsB == 0, currentGameAdvantage == nil else {
                     return .failure(.bothGameAndTiebreakPresent)
+                }
+                if let tb = currentTiebreak {
+                    guard SeedSetValidation.isValidInProgressTiebreak(pointsA: tb.pointsA, pointsB: tb.pointsB, target: setFormat.tiebreakPoints, winByTwo: setFormat.tiebreakWinByTwo) else {
+                        return .failure(.currentTiebreakAlreadyDecided)
+                    }
                 }
             } else {
                 if atTrigger, setFormat.tiebreakAtGamesApiece != nil {
@@ -200,6 +230,15 @@ extension SeedMatchScore {
                 let diff = abs(currentSetGamesA - currentSetGamesB)
                 if leader >= setFormat.gamesToWin && diff >= 2 {
                     return .failure(.currentSetAlreadyComplete)
+                }
+                // Once a mandatory tiebreak trigger has been passed, the
+                // only ways forward are "still building up to it" (leader
+                // <= trigger) or an active tiebreak at exactly trigger-
+                // trigger (handled above) — a "current" (non-tiebreak)
+                // score past the trigger, like 7-6 or 8-8 when a tiebreak
+                // triggers at 6-6, is not reachable under this format.
+                if let trigger = setFormat.tiebreakAtGamesApiece, leader > trigger {
+                    return .failure(.currentSetGamesPastTiebreakTrigger)
                 }
                 // Game point bounds.
                 if format.noAdScoring {
