@@ -78,6 +78,13 @@ struct SimState {
             inTiebreak = true
             tiebreakPointsA = tb.pointsA
             tiebreakPointsB = tb.pointsB
+            // Every point played in a tiebreak increments exactly one
+            // side's count, so the total points played so far is simply
+            // their sum. Without this, `serverForNextPoint` always
+            // computed the 1-2-2 rotation as if resuming at point 0,
+            // regardless of the actual seeded score (hardening-sprint
+            // finding #2).
+            pointsPlayedInCurrentSlot = tb.pointsA + tb.pointsB
         }
         gamePointsA = seed.currentGamePointsA
         gamePointsB = seed.currentGamePointsB
