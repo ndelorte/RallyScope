@@ -7,10 +7,11 @@ public typealias PlayerID = UUID
 /// The two sides of a match. Tennis (singles or doubles) always has exactly
 /// two sides; doubles further splits each side into two players via
 /// `TeamSlot`.
-public enum Side: String, Codable, Sendable, CaseIterable, Equatable {
+public enum Side: String, Codable, Sendable, CaseIterable, Equatable, Identifiable {
     case a
     case b
 
+    public var id: String { rawValue }
     public var opponent: Side { self == .a ? .b : .a }
 }
 

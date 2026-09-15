@@ -7,18 +7,89 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		01F0839C23CCF35646818B1F /* MatchesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83325982189470F5ADC3189B /* MatchesListView.swift */; };
+		06216881574CA89542F82634 /* SeedScoreDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FFFC157D450306D1C2698B /* SeedScoreDraft.swift */; };
+		0717B10A59C3AA44AFCD10CA /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD544F2A4B2E525831CC7BA /* ShareSheet.swift */; };
+		1AB751F0CAEC85A52CB70A44 /* MatchExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A649443D48BAAB1ED14FDA85 /* MatchExporterTests.swift */; };
+		3064BA76DE79AB644C764DF9 /* PersistenceRelaunchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF97046D23CB6E4749735BE /* PersistenceRelaunchUITests.swift */; };
+		3FEF3D309AE19D3792C26491 /* PointHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED94414BC00CDF8C0FCF2468 /* PointHistoryView.swift */; };
+		4C5C8C337148B71B44E03C62 /* MatchRecord+Actions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B41BF53F9519B786A8A869 /* MatchRecord+Actions.swift */; };
+		4E73A3DC5D98C865753B09BB /* FormatOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21E3F01BA7A742693C376F53 /* FormatOption.swift */; };
 		5129B0EDF4969D160323153E /* RallyScopeCore in Frameworks */ = {isa = PBXBuildFile; productRef = A0FF9724226026B93BECE367 /* RallyScopeCore */; };
+		5D3889AAFBD25CB7E6E02D43 /* ServerCorrectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B40164B46B5EAB753B51D5 /* ServerCorrectionSheet.swift */; };
+		5F2A31550C53CB7CA464B0C9 /* PointEditSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20DD9AAD9403C9FD257C89E4 /* PointEditSheet.swift */; };
+		626DF68F9990CD2B0321F2C2 /* MatchExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 176BA5CDAA1F2B7461E85EF5 /* MatchExporter.swift */; };
+		63FAC5DE7E5E29F43BA81A2F /* PlayersListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4DB729FFD9A3074B862941 /* PlayersListView.swift */; };
 		64EFA94CB51134EB1555AF5B /* RallyScopeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7449CEB1F87DFCE9124A25E8 /* RallyScopeApp.swift */; };
+		6BE46A850813E54FF766C639 /* MatchSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B462621DEED8182C95505A2F /* MatchSummaryView.swift */; };
+		73BCAB505A9A056F1059D19C /* PlayerEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B94AEB438EBADF6DF5813B /* PlayerEditView.swift */; };
 		850AF6F7FBD7ED6B2D3D3298 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 91E9F4890C1DE985BD484D8C /* Assets.xcassets */; };
 		907FE100E62B8721828545AB /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAE0F062850598BB7AF2454A /* RootView.swift */; };
+		A6A25543BA401F0506573FB5 /* RallyScopeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24788E95634AF5313D6B7008 /* RallyScopeUITests.swift */; };
+		B438AD2F16E263E4EBE235CD /* SummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D8DB58468138797B20A603 /* SummaryCard.swift */; };
+		BB29F2B1007A3F549D24ADCB /* MatchRecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02CF6B46B36BB2662C6B64F8 /* MatchRecordTests.swift */; };
+		BE6AC5B1A59C66F2D833A4E2 /* LiveScoringView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D95A77887117E9108E27D4A /* LiveScoringView.swift */; };
+		C2E31742C78C78A9E471E4CE /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFEBD86D9EB85DEC67D32655 /* Theme.swift */; };
+		CE8FC9A8BEF9034641E6EC0D /* PlayerEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33458471109CF60935658D4C /* PlayerEntity.swift */; };
+		D72CDB091A881D9E3BA7DFCE /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79AD8520CD533402C20BA23D /* ShareCard.swift */; };
+		D7A76A94CAD11EF765595AA2 /* PointClassificationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C466BAC95E1CEC6ECFF5F4C /* PointClassificationSheet.swift */; };
+		D9CA1D91EB06D889B714E4BE /* NewMatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59C73106989057BF90B139F0 /* NewMatchView.swift */; };
+		DAD131A704E407DE477AFBFD /* MatchRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6A31B010EEF8B07F6FF6C7B /* MatchRecord.swift */; };
+		EC6C2A184440E12454D6BEC0 /* PlayerEntityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B09733E57214A79397A699C /* PlayerEntityTests.swift */; };
+		FE8275B97C3BADA3290962A3 /* LiveStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40597E77D0EA63933AA3BC9D /* LiveStatsView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		184BA72E6ED944A928B0B3FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A7CF0F842A56A5D48EE821B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 54D5EFC1AC6EB3E00AB2E1C5;
+			remoteInfo = RallyScope;
+		};
+		B6A2B86285A67EA3CF37A8A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A7CF0F842A56A5D48EE821B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 54D5EFC1AC6EB3E00AB2E1C5;
+			remoteInfo = RallyScope;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		02CF6B46B36BB2662C6B64F8 /* MatchRecordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchRecordTests.swift; sourceTree = "<group>"; };
+		1567E14661A3A025D698A971 /* RallyScopeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RallyScopeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		176BA5CDAA1F2B7461E85EF5 /* MatchExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchExporter.swift; sourceTree = "<group>"; };
+		1C466BAC95E1CEC6ECFF5F4C /* PointClassificationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointClassificationSheet.swift; sourceTree = "<group>"; };
+		20DD9AAD9403C9FD257C89E4 /* PointEditSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointEditSheet.swift; sourceTree = "<group>"; };
+		21E3F01BA7A742693C376F53 /* FormatOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatOption.swift; sourceTree = "<group>"; };
+		24788E95634AF5313D6B7008 /* RallyScopeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RallyScopeUITests.swift; sourceTree = "<group>"; };
+		25B41BF53F9519B786A8A869 /* MatchRecord+Actions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MatchRecord+Actions.swift"; sourceTree = "<group>"; };
+		26D8DB58468138797B20A603 /* SummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryCard.swift; sourceTree = "<group>"; };
+		31FFFC157D450306D1C2698B /* SeedScoreDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedScoreDraft.swift; sourceTree = "<group>"; };
+		33458471109CF60935658D4C /* PlayerEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEntity.swift; sourceTree = "<group>"; };
+		3B09733E57214A79397A699C /* PlayerEntityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEntityTests.swift; sourceTree = "<group>"; };
+		3BD544F2A4B2E525831CC7BA /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 		3CEE314C0C2FAABD534616DC /* RallyScopeCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RallyScopeCore; path = ../Packages/RallyScopeCore; sourceTree = SOURCE_ROOT; };
+		3D95A77887117E9108E27D4A /* LiveScoringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveScoringView.swift; sourceTree = "<group>"; };
+		3FE8C24485246A2952D7B23E /* RallyScopeUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RallyScopeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		40597E77D0EA63933AA3BC9D /* LiveStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveStatsView.swift; sourceTree = "<group>"; };
 		55BADCD3DE487EF48D8EA6D3 /* RallyScope.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RallyScope.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		59C73106989057BF90B139F0 /* NewMatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMatchView.swift; sourceTree = "<group>"; };
 		7449CEB1F87DFCE9124A25E8 /* RallyScopeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RallyScopeApp.swift; sourceTree = "<group>"; };
+		79AD8520CD533402C20BA23D /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCard.swift; sourceTree = "<group>"; };
+		7B4DB729FFD9A3074B862941 /* PlayersListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayersListView.swift; sourceTree = "<group>"; };
+		83325982189470F5ADC3189B /* MatchesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchesListView.swift; sourceTree = "<group>"; };
+		90B94AEB438EBADF6DF5813B /* PlayerEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEditView.swift; sourceTree = "<group>"; };
 		91E9F4890C1DE985BD484D8C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9AF97046D23CB6E4749735BE /* PersistenceRelaunchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceRelaunchUITests.swift; sourceTree = "<group>"; };
+		A1B40164B46B5EAB753B51D5 /* ServerCorrectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerCorrectionSheet.swift; sourceTree = "<group>"; };
+		A649443D48BAAB1ED14FDA85 /* MatchExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchExporterTests.swift; sourceTree = "<group>"; };
+		AFEBD86D9EB85DEC67D32655 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B462621DEED8182C95505A2F /* MatchSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchSummaryView.swift; sourceTree = "<group>"; };
+		B6A31B010EEF8B07F6FF6C7B /* MatchRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchRecord.swift; sourceTree = "<group>"; };
 		DAE0F062850598BB7AF2454A /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		ED94414BC00CDF8C0FCF2468 /* PointHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointHistoryView.swift; sourceTree = "<group>"; };
 		FC023A98F41F950BFE296989 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -34,6 +105,61 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0AA442DA366AC034352D032A /* Summary */ = {
+			isa = PBXGroup;
+			children = (
+				B462621DEED8182C95505A2F /* MatchSummaryView.swift */,
+				79AD8520CD533402C20BA23D /* ShareCard.swift */,
+				26D8DB58468138797B20A603 /* SummaryCard.swift */,
+			);
+			path = Summary;
+			sourceTree = "<group>";
+		};
+		1902FF4EA1E5F56E18829B2F /* MatchSetup */ = {
+			isa = PBXGroup;
+			children = (
+				21E3F01BA7A742693C376F53 /* FormatOption.swift */,
+				83325982189470F5ADC3189B /* MatchesListView.swift */,
+				59C73106989057BF90B139F0 /* NewMatchView.swift */,
+				31FFFC157D450306D1C2698B /* SeedScoreDraft.swift */,
+			);
+			path = MatchSetup;
+			sourceTree = "<group>";
+		};
+		3B6A7E594D41853F84EC4AD1 /* Stats */ = {
+			isa = PBXGroup;
+			children = (
+				40597E77D0EA63933AA3BC9D /* LiveStatsView.swift */,
+			);
+			path = Stats;
+			sourceTree = "<group>";
+		};
+		5F711F2F4C81D0BE92081D44 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				20DD9AAD9403C9FD257C89E4 /* PointEditSheet.swift */,
+				ED94414BC00CDF8C0FCF2468 /* PointHistoryView.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		6451AD61805E15BBD7250C55 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				AFEBD86D9EB85DEC67D32655 /* Theme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		6A245339C5F4ECD540B36857 /* Players */ = {
+			isa = PBXGroup;
+			children = (
+				90B94AEB438EBADF6DF5813B /* PlayerEditView.swift */,
+				7B4DB729FFD9A3074B862941 /* PlayersListView.swift */,
+			);
+			path = Players;
+			sourceTree = "<group>";
+		};
 		81CDD130A72514AD8D29DBA1 /* RallyScope */ = {
 			isa = PBXGroup;
 			children = (
@@ -41,8 +167,27 @@
 				FC023A98F41F950BFE296989 /* Info.plist */,
 				7449CEB1F87DFCE9124A25E8 /* RallyScopeApp.swift */,
 				DAE0F062850598BB7AF2454A /* RootView.swift */,
+				6451AD61805E15BBD7250C55 /* Design */,
+				B06DB8247D782E0DBE31E718 /* Export */,
+				5F711F2F4C81D0BE92081D44 /* History */,
+				1902FF4EA1E5F56E18829B2F /* MatchSetup */,
+				88295637038E3D1957637BEC /* Persistence */,
+				6A245339C5F4ECD540B36857 /* Players */,
+				E757F183880FB320C285845F /* Scoring */,
+				3B6A7E594D41853F84EC4AD1 /* Stats */,
+				0AA442DA366AC034352D032A /* Summary */,
 			);
 			path = RallyScope;
+			sourceTree = "<group>";
+		};
+		88295637038E3D1957637BEC /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				B6A31B010EEF8B07F6FF6C7B /* MatchRecord.swift */,
+				25B41BF53F9519B786A8A869 /* MatchRecord+Actions.swift */,
+				33458471109CF60935658D4C /* PlayerEntity.swift */,
+			);
+			path = Persistence;
 			sourceTree = "<group>";
 		};
 		8B9E0B4BD4EAA21E2179B14F = {
@@ -50,6 +195,8 @@
 			children = (
 				95E2FD1107CF54903966511F /* Packages */,
 				81CDD130A72514AD8D29DBA1 /* RallyScope */,
+				F7541CD4A1E6B22E6C14F17D /* RallyScopeTests */,
+				E9855BC5A74F7144178834D7 /* RallyScopeUITests */,
 				BA5E01B5108C45C9E41E7B73 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -62,12 +209,52 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
+		B06DB8247D782E0DBE31E718 /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				176BA5CDAA1F2B7461E85EF5 /* MatchExporter.swift */,
+				3BD544F2A4B2E525831CC7BA /* ShareSheet.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
 		BA5E01B5108C45C9E41E7B73 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				55BADCD3DE487EF48D8EA6D3 /* RallyScope.app */,
+				1567E14661A3A025D698A971 /* RallyScopeTests.xctest */,
+				3FE8C24485246A2952D7B23E /* RallyScopeUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E757F183880FB320C285845F /* Scoring */ = {
+			isa = PBXGroup;
+			children = (
+				3D95A77887117E9108E27D4A /* LiveScoringView.swift */,
+				1C466BAC95E1CEC6ECFF5F4C /* PointClassificationSheet.swift */,
+				A1B40164B46B5EAB753B51D5 /* ServerCorrectionSheet.swift */,
+			);
+			path = Scoring;
+			sourceTree = "<group>";
+		};
+		E9855BC5A74F7144178834D7 /* RallyScopeUITests */ = {
+			isa = PBXGroup;
+			children = (
+				9AF97046D23CB6E4749735BE /* PersistenceRelaunchUITests.swift */,
+				24788E95634AF5313D6B7008 /* RallyScopeUITests.swift */,
+			);
+			path = RallyScopeUITests;
+			sourceTree = "<group>";
+		};
+		F7541CD4A1E6B22E6C14F17D /* RallyScopeTests */ = {
+			isa = PBXGroup;
+			children = (
+				A649443D48BAAB1ED14FDA85 /* MatchExporterTests.swift */,
+				02CF6B46B36BB2662C6B64F8 /* MatchRecordTests.swift */,
+				3B09733E57214A79397A699C /* PlayerEntityTests.swift */,
+			);
+			path = RallyScopeTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -93,6 +280,42 @@
 			productReference = 55BADCD3DE487EF48D8EA6D3 /* RallyScope.app */;
 			productType = "com.apple.product-type.application";
 		};
+		9368142D1EF8A0813BCBA5DD /* RallyScopeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EA27A82F7F21ADC33A9B3ED9 /* Build configuration list for PBXNativeTarget "RallyScopeTests" */;
+			buildPhases = (
+				6ECD0C72A869A1BCE85B4B47 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E16C0AFF9428118C1185CE16 /* PBXTargetDependency */,
+			);
+			name = RallyScopeTests;
+			packageProductDependencies = (
+			);
+			productName = RallyScopeTests;
+			productReference = 1567E14661A3A025D698A971 /* RallyScopeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B1EA44C140450DE8F45E5921 /* RallyScopeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 89EBB8D3BDE8C00B7381092F /* Build configuration list for PBXNativeTarget "RallyScopeUITests" */;
+			buildPhases = (
+				2CB0E5A445615E07A88D767A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F0A6680C9642B61091B752EF /* PBXTargetDependency */,
+			);
+			name = RallyScopeUITests;
+			packageProductDependencies = (
+			);
+			productName = RallyScopeUITests;
+			productReference = 3FE8C24485246A2952D7B23E /* RallyScopeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -104,6 +327,9 @@
 				TargetAttributes = {
 					54D5EFC1AC6EB3E00AB2E1C5 = {
 						ProvisioningStyle = Automatic;
+					};
+					B1EA44C140450DE8F45E5921 = {
+						TestTargetID = 54D5EFC1AC6EB3E00AB2E1C5;
 					};
 				};
 			};
@@ -125,6 +351,8 @@
 			projectRoot = "";
 			targets = (
 				54D5EFC1AC6EB3E00AB2E1C5 /* RallyScope */,
+				9368142D1EF8A0813BCBA5DD /* RallyScopeTests */,
+				B1EA44C140450DE8F45E5921 /* RallyScopeUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -141,18 +369,90 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		2CB0E5A445615E07A88D767A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3064BA76DE79AB644C764DF9 /* PersistenceRelaunchUITests.swift in Sources */,
+				A6A25543BA401F0506573FB5 /* RallyScopeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6ECD0C72A869A1BCE85B4B47 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1AB751F0CAEC85A52CB70A44 /* MatchExporterTests.swift in Sources */,
+				BB29F2B1007A3F549D24ADCB /* MatchRecordTests.swift in Sources */,
+				EC6C2A184440E12454D6BEC0 /* PlayerEntityTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		902337BC0B87DABB62125B8F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4E73A3DC5D98C865753B09BB /* FormatOption.swift in Sources */,
+				BE6AC5B1A59C66F2D833A4E2 /* LiveScoringView.swift in Sources */,
+				FE8275B97C3BADA3290962A3 /* LiveStatsView.swift in Sources */,
+				626DF68F9990CD2B0321F2C2 /* MatchExporter.swift in Sources */,
+				4C5C8C337148B71B44E03C62 /* MatchRecord+Actions.swift in Sources */,
+				DAD131A704E407DE477AFBFD /* MatchRecord.swift in Sources */,
+				6BE46A850813E54FF766C639 /* MatchSummaryView.swift in Sources */,
+				01F0839C23CCF35646818B1F /* MatchesListView.swift in Sources */,
+				D9CA1D91EB06D889B714E4BE /* NewMatchView.swift in Sources */,
+				73BCAB505A9A056F1059D19C /* PlayerEditView.swift in Sources */,
+				CE8FC9A8BEF9034641E6EC0D /* PlayerEntity.swift in Sources */,
+				63FAC5DE7E5E29F43BA81A2F /* PlayersListView.swift in Sources */,
+				D7A76A94CAD11EF765595AA2 /* PointClassificationSheet.swift in Sources */,
+				5F2A31550C53CB7CA464B0C9 /* PointEditSheet.swift in Sources */,
+				3FEF3D309AE19D3792C26491 /* PointHistoryView.swift in Sources */,
 				64EFA94CB51134EB1555AF5B /* RallyScopeApp.swift in Sources */,
 				907FE100E62B8721828545AB /* RootView.swift in Sources */,
+				06216881574CA89542F82634 /* SeedScoreDraft.swift in Sources */,
+				5D3889AAFBD25CB7E6E02D43 /* ServerCorrectionSheet.swift in Sources */,
+				D72CDB091A881D9E3BA7DFCE /* ShareCard.swift in Sources */,
+				0717B10A59C3AA44AFCD10CA /* ShareSheet.swift in Sources */,
+				B438AD2F16E263E4EBE235CD /* SummaryCard.swift in Sources */,
+				C2E31742C78C78A9E471E4CE /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		E16C0AFF9428118C1185CE16 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 54D5EFC1AC6EB3E00AB2E1C5 /* RallyScope */;
+			targetProxy = B6A2B86285A67EA3CF37A8A3 /* PBXContainerItemProxy */;
+		};
+		F0A6680C9642B61091B752EF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 54D5EFC1AC6EB3E00AB2E1C5 /* RallyScope */;
+			targetProxy = 184BA72E6ED944A928B0B3FD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		19B6D1AEEB55DA36CA81E41B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rallyscope.RallyScopeUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RallyScope;
+			};
+			name = Release;
+		};
 		53428A0677AD9D7BF0CBECAF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -233,6 +533,25 @@
 			};
 			name = Release;
 		};
+		7647A7F8ACCA0477BF194330 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rallyscope.RallyScopeTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RallyScope.app/RallyScope";
+			};
+			name = Debug;
+		};
 		8291BD38020211F019EECE5A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -256,6 +575,25 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
+		};
+		CE71FB5839649D693FC12B70 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rallyscope.RallyScopeTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RallyScope.app/RallyScope";
+			};
+			name = Release;
 		};
 		DD357329DC41BCE3C67E15DE /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -320,6 +658,25 @@
 			};
 			name = Debug;
 		};
+		DF90AF446D5982424C208DD9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rallyscope.RallyScopeUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RallyScope;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -337,6 +694,24 @@
 			buildConfigurations = (
 				DD357329DC41BCE3C67E15DE /* Debug */,
 				7137280AF3941ECC306667EE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		89EBB8D3BDE8C00B7381092F /* Build configuration list for PBXNativeTarget "RallyScopeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF90AF446D5982424C208DD9 /* Debug */,
+				19B6D1AEEB55DA36CA81E41B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EA27A82F7F21ADC33A9B3ED9 /* Build configuration list for PBXNativeTarget "RallyScopeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7647A7F8ACCA0477BF194330 /* Debug */,
+				CE71FB5839649D693FC12B70 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

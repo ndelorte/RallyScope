@@ -298,6 +298,7 @@ struct SimState {
             setsWonB: setsWonB,
             matchWinner: matchWinner,
             pointsPlayed: pointsPlayed,
+            currentGameSlotIndex: gameSlotsCompleted,
             nextServer: serverForNextPoint(setup: setup),
             pressure: pressure(setup: setup)
         )

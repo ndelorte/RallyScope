@@ -1,9 +1,15 @@
 import SwiftUI
-import RallyScopeCore
 
 struct RootView: View {
     var body: some View {
-        Text("RallyScope")
+        TabView {
+            MatchesListView()
+                .tabItem { Label("Partidos", systemImage: "sportscourt.fill") }
+
+            PlayersListView()
+                .tabItem { Label("Jugadores", systemImage: "person.2.fill") }
+        }
+        .tint(Theme.accent)
     }
 }
 

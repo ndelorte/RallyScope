@@ -3,7 +3,7 @@ import Foundation
 /// Aggregate stats for one side, folded from the point log. Every field
 /// here maps to something the point log can actually prove — nothing is
 /// invented (docs/product-spec.md §11).
-public struct SideStatistics: Equatable, Sendable {
+public struct SideStatistics: Codable, Equatable, Sendable {
     public var pointsWon = 0
     public var gamesWon = 0
     public var setsWon = 0
@@ -43,7 +43,7 @@ public struct SideStatistics: Equatable, Sendable {
     }
 }
 
-public struct PlayerOutcomeTally: Equatable, Sendable {
+public struct PlayerOutcomeTally: Codable, Equatable, Sendable {
     public var aces = 0
     public var doubleFaults = 0
     public var winners = 0
@@ -51,7 +51,7 @@ public struct PlayerOutcomeTally: Equatable, Sendable {
     public var unforcedErrors = 0
 }
 
-public struct MatchStatistics: Equatable, Sendable {
+public struct MatchStatistics: Codable, Equatable, Sendable {
     public var sideA = SideStatistics()
     public var sideB = SideStatistics()
     public var playerTallies: [PlayerRef: PlayerOutcomeTally] = [:]

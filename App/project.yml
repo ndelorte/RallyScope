@@ -39,3 +39,41 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         SUPPORTS_MACCATALYST: false
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+
+  RallyScopeTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: RallyScopeTests
+    dependencies:
+      - target: RallyScope
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: true
+
+  RallyScopeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: RallyScopeUITests
+    dependencies:
+      - target: RallyScope
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: true
+
+schemes:
+  RallyScope:
+    build:
+      targets:
+        RallyScope: all
+        RallyScopeTests: [test]
+        RallyScopeUITests: [test]
+    test:
+      targets:
+        - RallyScopeTests
+        - RallyScopeUITests

@@ -5,5 +5,8 @@
 xcuserdata/
 DerivedData/
 .screenshots/
+.screenshots2/
+.screenshots_dark/
+.xcresults/
 App/RallyScope.xcodeproj/xcuserdata/
 App/RallyScope.xcodeproj/project.xcworkspace/xcuserdata/

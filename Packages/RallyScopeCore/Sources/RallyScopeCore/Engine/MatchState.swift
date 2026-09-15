@@ -53,6 +53,12 @@ public struct MatchState: Equatable, Sendable {
     public var setsWonB: Int
     public var matchWinner: Side?
     public var pointsPlayed: Int
+    /// 0-based index of the game/tiebreak "slot" currently in progress (or
+    /// about to start). This is what `ServerAnchor.atSlotIndex` refers to —
+    /// the app layer uses it to let the user correct "the server starting
+    /// with the current game" without needing to reconstruct the count
+    /// itself (docs/architecture.md "Server correction").
+    public var currentGameSlotIndex: Int
     /// Who serves the *next* point, resolved through the serving order and
     /// any manual corrections. `nil` once the match is complete.
     public var nextServer: PlayerRef?

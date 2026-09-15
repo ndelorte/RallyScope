@@ -9,19 +9,31 @@ conversation and in `docs/progress.md`.
 ## Layers
 
 1. **`RallyScopeCoreTests` (XCTest, `swift test`)** — the scoring/statistics
-   domain. Runnable today with only Command Line Tools (no Xcode needed),
-   since the package has no UIKit/SwiftUI/SwiftData dependency. This is
-   where the bulk of correctness rigor lives, per product-spec §20.
-2. **App unit tests (Xcode)** — persistence round-trip, SwiftData mapping,
-   view-model glue. Requires Xcode; blocked until installed (see
-   `progress.md`).
+   domain. Runnable with only Command Line Tools (no Xcode needed), since
+   the package has no UIKit/SwiftUI/SwiftData dependency. This is where the
+   bulk of correctness rigor lives, per product-spec §20. **59 tests,
+   exit 0.**
+2. **App unit tests (`App/RallyScopeTests`, Xcode/XCTest)** — SwiftData
+   persistence round-trips, `MatchRecord` action semantics (append/undo/
+   replace/pause/retire/server-correction), `MatchExporter` JSON/CSV
+   output, `PlayerEntity.isMe`. **12 tests, exit 0.**
 3. **UI/functional simulation tests** — scripted full matches (product-spec
    §23) exercised as `RallyScopeCoreTests` fixtures that assert final score
    *and* final statistics for a whole scripted point sequence, not just
    isolated rule checks. This gives confidence beyond unit-level correctness
    without needing the simulator.
-4. **Simulator visual/accessibility review** — requires Xcode; blocked until
-   installed.
+4. **Simulator visual/accessibility review (`App/RallyScopeUITests`)** —
+   `RallyScopeUITests.test_goldenPath` drives the real app through players →
+   match setup → live scoring (ace, plain points, double fault) → live
+   stats → point history/edit → server correction → a full completed set →
+   match summary, capturing a screenshot at every step (extracted via
+   `xcrun xcresulttool export attachments` and reviewed image-by-image, in
+   both light and dark appearance). `PersistenceRelaunchUITests` separately
+   verifies persistence survives a real `terminate()`/`launch()` cycle
+   against the on-disk store, not just an in-memory round trip. This layer
+   is what actually found the three real bugs listed in `progress.md`
+   SESSION 2 (continued) — a `NavigationStack` value-identity collision, a
+   translucent-sheet color bleed-through, and non-scaling fonts.
 
 ## Required scoring coverage (product-spec §20 checklist)
 
