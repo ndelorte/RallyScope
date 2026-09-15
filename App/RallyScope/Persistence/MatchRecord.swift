@@ -21,9 +21,11 @@ final class MatchRecord {
     var updatedAt: Date
     var recordingModeRaw: String
 
-    private var setupJSON: Data
-    private var pointsJSON: Data
-    private var lifecycleJSON: Data
+    // Not `private`: corruption tests need to inject malformed bytes
+    // directly, and this is an app-internal type anyway (never `public`).
+    var setupJSON: Data
+    var pointsJSON: Data
+    var lifecycleJSON: Data
 
     init(id: UUID = UUID(), setup: MatchSetup, points: [PointRecord] = [], lifecycle: MatchLifecycleState = .draft, recordingMode: RecordingMode = .statistical) {
         self.id = id
@@ -39,6 +41,25 @@ final class MatchRecord {
         get { RecordingMode(rawValue: recordingModeRaw) ?? .statistical }
         set { recordingModeRaw = newValue.rawValue }
     }
+
+    /// Which stored field(s) currently fail to decode. Empty for a
+    /// healthy record. The UI must check this (or `isCorrupted`) before
+    /// trusting `setup`/`points`/`lifecycle` — those keep returning a
+    /// placeholder so their types stay non-optional, but a placeholder is
+    /// never the same thing as real data (hardening-sprint finding #6).
+    enum CorruptedField: Hashable {
+        case setup, points, lifecycle
+    }
+
+    var corruptedFields: Set<CorruptedField> {
+        var result: Set<CorruptedField> = []
+        if (try? JSONDecoder().decode(MatchSetup.self, from: setupJSON)) == nil { result.insert(.setup) }
+        if (try? JSONDecoder().decode([PointRecord].self, from: pointsJSON)) == nil { result.insert(.points) }
+        if (try? JSONDecoder().decode(MatchLifecycleState.self, from: lifecycleJSON)) == nil { result.insert(.lifecycle) }
+        return result
+    }
+
+    var isCorrupted: Bool { !corruptedFields.isEmpty }
 
     var setup: MatchSetup {
         get { (try? JSONDecoder().decode(MatchSetup.self, from: setupJSON)) ?? MatchRecord.fallbackSetup }
@@ -72,8 +93,14 @@ final class MatchRecord {
         StatsEngine.compute(setup: setup, points: points)
     }
 
+    /// A fixed, obviously-artificial placeholder — never a freshly random
+    /// one — so a corrupted record reads the same "fake match" every
+    /// time instead of a *different* fabricated one on each access. This
+    /// is only ever consulted after `isCorrupted` should already have
+    /// stopped the UI from treating the record as real data.
+    private static let placeholderPlayerID = UUID(uuidString: "00000000-0000-0000-0000-000000000000")!
     private static var fallbackSetup: MatchSetup {
-        .singles(playerA: UUID(), playerB: UUID(), format: .bestOf3, firstServer: .a)
+        .singles(playerA: placeholderPlayerID, playerB: placeholderPlayerID, format: .bestOf3, firstServer: .a)
     }
 }
 

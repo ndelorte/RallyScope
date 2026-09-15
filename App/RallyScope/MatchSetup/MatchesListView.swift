@@ -49,7 +49,9 @@ struct MatchesListView: View {
 
     @ViewBuilder
     private func destination(for match: MatchRecord) -> some View {
-        if match.lifecycle.isTerminal {
+        if match.isCorrupted {
+            CorruptedMatchView(match: match)
+        } else if match.lifecycle.isTerminal {
             MatchSummaryView(match: match, players: playerEntities)
         } else {
             LiveScoringView(match: match)
@@ -95,15 +97,21 @@ private struct MatchRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(participantsLabel)
+            if match.isCorrupted {
+                Label("No se puede leer este partido", systemImage: "exclamationmark.triangle.fill")
                     .font(Typography.headline)
-                    .foregroundStyle(Theme.textPrimary)
-                HStack(spacing: 6) {
-                    statusBadge
-                    Text(scoreSummary)
-                        .font(Typography.caption)
-                        .foregroundStyle(Theme.textSecondary)
+                    .foregroundStyle(Theme.danger)
+            } else {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(participantsLabel)
+                        .font(Typography.headline)
+                        .foregroundStyle(Theme.textPrimary)
+                    HStack(spacing: 6) {
+                        statusBadge
+                        Text(scoreSummary)
+                            .font(Typography.caption)
+                            .foregroundStyle(Theme.textSecondary)
+                    }
                 }
             }
             Spacer()
