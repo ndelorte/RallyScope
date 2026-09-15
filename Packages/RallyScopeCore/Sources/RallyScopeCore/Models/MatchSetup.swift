@@ -326,6 +326,21 @@ public struct MatchSetup: Codable, Sendable, Equatable {
         teamBFirstServerSlot: TeamSlot,
         seed: SeedMatchScore? = nil
     ) -> MatchSetup {
+        // `firstServer` carries a slot for exactly one reason: whichever
+        // side it names must serve with that specific player. This
+        // function only ever reads `firstServer.side`, not `.slot` — the
+        // corresponding `teamXFirstServerSlot` argument is what actually
+        // decides it, so if the two ever disagree the match silently
+        // starts with the wrong player serving (independent-review
+        // finding: this is exactly the shape of a real bug fixed at the
+        // app layer in `DoublesServingSlots.compute` — this precondition
+        // stops the same mistake from being reintroduced one call site
+        // away, since the domain layer is what's supposed to own this
+        // invariant).
+        precondition(
+            firstServer.side == .a ? teamAFirstServerSlot == firstServer.slot : teamBFirstServerSlot == firstServer.slot,
+            "firstServer's slot (\(firstServer.slot)) must match teamXFirstServerSlot for its side"
+        )
         func otherSlot(_ slot: TeamSlot) -> TeamSlot { slot == .first ? .second : .first }
         let aOrder = [PlayerRef(side: .a, slot: teamAFirstServerSlot), PlayerRef(side: .a, slot: otherSlot(teamAFirstServerSlot))]
         let bOrder = [PlayerRef(side: .b, slot: teamBFirstServerSlot), PlayerRef(side: .b, slot: otherSlot(teamBFirstServerSlot))]
