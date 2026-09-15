@@ -156,9 +156,21 @@ final class UndoEditRebuildTests: XCTestCase {
         expectTrue(MatchLifecycle.canTransition(from: .inProgress, to: .paused))
         expectTrue(MatchLifecycle.canTransition(from: .paused, to: .inProgress))
         expectTrue(MatchLifecycle.canTransition(from: .inProgress, to: .completed))
+        expectTrue(MatchLifecycle.canTransition(from: .paused, to: .completed), "editing an old point while paused can complete the match, same as while in progress")
         expectTrue(MatchLifecycle.canTransition(from: .inProgress, to: .retired(side: .a, atPointIndex: 10)))
-        expectFalse(MatchLifecycle.canTransition(from: .completed, to: .inProgress), "a completed match cannot resume")
-        expectFalse(MatchLifecycle.canTransition(from: .retired(side: .a, atPointIndex: 0), to: .inProgress))
+        // Independent-review finding (hardening sprint §13): this used to
+        // assert the opposite ("a completed match cannot resume"), but
+        // that was never actually true of the shipped app — undoing the
+        // match-winning point, or editing an earlier point so the match is
+        // no longer decided, both reopen a `.completed` match back to
+        // `.inProgress` (MatchRecord+Actions.undoLastPoint/replacePoint).
+        // The table was stale relative to real, required behavior; fixed
+        // the table (and this test's understanding of the rule) to match
+        // the product's actual, intentional design instead of the other
+        // way around.
+        expectTrue(MatchLifecycle.canTransition(from: .completed, to: .inProgress), "undo/edit must be able to reopen a completed match")
+        expectFalse(MatchLifecycle.canTransition(from: .retired(side: .a, atPointIndex: 0), to: .inProgress), "retirement stays genuinely terminal — reopening it is a distinct operation this app doesn't offer")
+        expectFalse(MatchLifecycle.canTransition(from: .walkover(winner: .a), to: .inProgress), "a walkover stays genuinely terminal too")
         expectFalse(MatchLifecycle.canTransition(from: .draft, to: .paused), "a draft must start before it can pause")
     }
 

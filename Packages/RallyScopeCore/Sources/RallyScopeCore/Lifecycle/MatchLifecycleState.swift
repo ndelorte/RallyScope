@@ -69,14 +69,24 @@ public enum LifecycleTransitionError: Error, Equatable, Sendable {
 }
 
 public enum MatchLifecycle {
-    /// Validates a proposed transition. Terminal states cannot be resumed
-    /// or re-entered; a draft must start before it can pause/retire/finish.
+    /// Validates a proposed transition. Most terminal states cannot be
+    /// resumed or re-entered; a draft must start before it can
+    /// pause/retire/finish. `.completed` is the one terminal state that
+    /// *can* go back to `.inProgress` — undoing the match-winning point,
+    /// or editing an earlier point so the match is no longer decided,
+    /// must be able to reopen it (independent-review finding: this table
+    /// used to omit that case even though the app already performed it
+    /// directly, bypassing this validator entirely — see
+    /// `MatchRecord+Actions.undoLastPoint`/`replacePoint`).
+    /// `.retired`/`.walkover` stay genuinely terminal: reopening either is
+    /// a distinct, deliberate operation this app doesn't offer.
     public static func canTransition(from: MatchLifecycleState, to: MatchLifecycleState) -> Bool {
         switch (from, to) {
         case (.draft, .inProgress): return true
         case (.inProgress, .paused): return true
         case (.paused, .inProgress): return true
-        case (.inProgress, .completed): return true
+        case (.inProgress, .completed), (.paused, .completed): return true
+        case (.completed, .inProgress): return true
         case (.inProgress, .retired), (.paused, .retired): return true
         case (.draft, .walkover): return true
         default: return false

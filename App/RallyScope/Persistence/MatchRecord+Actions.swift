@@ -71,8 +71,9 @@ extension MatchRecord {
         var updated = points
         updated.removeLast()
         points = updated
-        if lifecycle == .completed, !ScoringEngine.matchState(setup: setup, points: updated).isMatchComplete {
-            lifecycle = .inProgress
+        if lifecycle == .completed, !ScoringEngine.matchState(setup: setup, points: updated).isMatchComplete,
+           let next = try? MatchLifecycle.transition(from: lifecycle, to: .inProgress) {
+            lifecycle = next
         }
         persist()
     }
@@ -85,10 +86,10 @@ extension MatchRecord {
         // Editing an old point can change whether the match is now complete
         // (or, symmetrically, no longer complete) — recompute from scratch.
         let recomputed = ScoringEngine.matchState(setup: setup, points: updated)
-        if recomputed.isMatchComplete, lifecycle == .inProgress || lifecycle == .paused {
-            lifecycle = .completed
-        } else if !recomputed.isMatchComplete, lifecycle == .completed {
-            lifecycle = .inProgress
+        if recomputed.isMatchComplete, let next = try? MatchLifecycle.transition(from: lifecycle, to: .completed) {
+            lifecycle = next
+        } else if !recomputed.isMatchComplete, let next = try? MatchLifecycle.transition(from: lifecycle, to: .inProgress) {
+            lifecycle = next
         }
         persist()
     }
