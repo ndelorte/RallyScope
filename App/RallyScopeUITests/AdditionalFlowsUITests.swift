@@ -59,6 +59,40 @@ final class AdditionalFlowsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Emi gana por walkover"].waitForExistence(timeout: 5))
     }
 
+    func test_undoAfterMatchCompletionReopensTheMatch() throws {
+        createPlayer(name: "Gaby")
+        createPlayer(name: "Hugo")
+
+        app.tabBars.buttons["Partidos"].tap()
+        app.buttons["Nuevo partido"].tap()
+        selectPicker(named: "Equipo A", optionContaining: "Gaby")
+        selectPicker(named: "Equipo B", optionContaining: "Hugo")
+        app.buttons["Solo marcador"].tap()
+        selectPicker(named: "Formato", optionContaining: "Set único")
+        selectPicker(named: "Saca primero", optionContaining: "Gaby")
+        app.buttons["Comenzar"].tap()
+        XCTAssertTrue(app.staticTexts["EN VIVO"].waitForExistence(timeout: 5))
+
+        // 6 love games (24 points) wins a single set outright.
+        for _ in 0..<24 {
+            app.buttons["Gaby gana el punto"].tap()
+        }
+
+        XCTAssertTrue(app.buttons["Ver resumen del partido"].waitForExistence(timeout: 5), "the match should be complete after a 6-0 set")
+        XCTAssertFalse(app.buttons["Gaby gana el punto"].isEnabled, "point buttons must be disabled once the match is over")
+
+        app.buttons["Deshacer último punto"].tap()
+
+        XCTAssertFalse(app.buttons["Ver resumen del partido"].waitForExistence(timeout: 2), "undoing the match-winning point must close the completed banner")
+        XCTAssertTrue(app.buttons["Gaby gana el punto"].isEnabled, "the match must accept points again once reopened")
+        // Score reverts from 6-0 finished to 5-0 with the 6th game at 40-0.
+        XCTAssertTrue(app.staticTexts["Gaby: 40"].waitForExistence(timeout: 5))
+
+        // The match must be genuinely playable again, not just visually reopened.
+        app.buttons["Gaby gana el punto"].tap()
+        XCTAssertTrue(app.buttons["Ver resumen del partido"].waitForExistence(timeout: 5), "replaying the same point must complete the match again")
+    }
+
     // MARK: Helpers (duplicated from RallyScopeUITests: XCTest doesn't
     // share state between test classes, and these are a handful of lines).
 

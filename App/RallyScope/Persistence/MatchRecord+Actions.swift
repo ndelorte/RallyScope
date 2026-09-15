@@ -31,13 +31,27 @@ extension MatchRecord {
         return true
     }
 
-    var canUndo: Bool { !points.isEmpty && !lifecycle.isTerminal }
+    /// `.completed` stays undoable — the match-winning point is exactly
+    /// the moment an accidental courtside tap is costliest, and the point
+    /// right after it. `.retired`/`.walkover` stay protected: reopening a
+    /// retirement or an unplayed walkover is a distinct, deliberate
+    /// operation this sprint doesn't add.
+    var canUndo: Bool {
+        guard !points.isEmpty else { return false }
+        switch lifecycle {
+        case .draft, .inProgress, .paused, .completed: return true
+        case .retired, .walkover: return false
+        }
+    }
 
     func undoLastPoint() {
         guard canUndo else { return }
         var updated = points
         updated.removeLast()
         points = updated
+        if lifecycle == .completed, !ScoringEngine.matchState(setup: setup, points: updated).isMatchComplete {
+            lifecycle = .inProgress
+        }
         persist()
     }
 
