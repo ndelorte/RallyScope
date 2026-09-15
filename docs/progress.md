@@ -11,12 +11,16 @@ logic must be SwiftUI-independent, exhaustively tested, and correct.
 ## CURRENT STATE
 
 The scoring/statistics domain (`Packages/RallyScopeCore`) is implemented and
-exhaustively tested: 54 test functions, 250 assertions, all passing (exit
-0). This covers 100% of `docs/testing.md`'s required-coverage checklist and
-all 12 functional scenario fixtures. The iOS app itself (SwiftUI views,
-SwiftData persistence, Xcode project) has **not** been started yet — it is
-blocked on Xcode, which is not installed on this machine (user is installing
-it independently; see DECISIONS).
+exhaustively tested: 59 test functions, 271 assertions, all passing (exit
+0). This covers 100% of `docs/testing.md`'s required-coverage checklist, all
+12 functional scenario fixtures, and Codable round-trips for every model
+that will be persisted/exported (de-risks the future JSON export and
+SwiftData persistence work). The iOS app itself (SwiftUI views, SwiftData
+persistence, Xcode project) has **not** been started yet — it is blocked on
+Xcode, which is still not installed on this machine as of the last check
+(`xcodebuild -version` still fails; user is installing it independently —
+see DECISIONS). Re-checked at the end of this session; will resume UI/
+persistence work once Xcode is confirmed present.
 
 ## DONE
 

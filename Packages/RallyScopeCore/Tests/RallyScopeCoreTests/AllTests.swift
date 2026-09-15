@@ -8,4 +8,5 @@ let allTestSuites: [(String, [(String, () -> Void)])] = [
     ("PressureAndStats", pressureAndStatsTests),
     ("UndoEditRebuild", undoEditRebuildTests),
     ("FunctionalScenarios", functionalScenarioTests),
+    ("CodableRoundTrip", codableRoundTripTests),
 ]
