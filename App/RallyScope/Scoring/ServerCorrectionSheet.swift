@@ -28,7 +28,9 @@ struct ServerCorrectionSheet: View {
                                 Text(name(for: ref))
                                 Spacer()
                                 if match.state.nextServer == ref {
-                                    Image(systemName: "checkmark").foregroundStyle(Theme.accent)
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(Theme.accent)
+                                        .accessibilityIdentifier("currentServerCheckmark")
                                 }
                             }
                         }

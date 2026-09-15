@@ -44,6 +44,7 @@
 		D9CA1D91EB06D889B714E4BE /* NewMatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59C73106989057BF90B139F0 /* NewMatchView.swift */; };
 		DAD131A704E407DE477AFBFD /* MatchRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6A31B010EEF8B07F6FF6C7B /* MatchRecord.swift */; };
 		EC6C2A184440E12454D6BEC0 /* PlayerEntityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B09733E57214A79397A699C /* PlayerEntityTests.swift */; };
+		ECBEA96FD179CA14C8CB8BAA /* DoublesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E446CFB904AD727567BAF1D /* DoublesUITests.swift */; };
 		FE8275B97C3BADA3290962A3 /* LiveStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40597E77D0EA63933AA3BC9D /* LiveStatsView.swift */; };
 /* End PBXBuildFile section */
 
@@ -86,6 +87,7 @@
 		40597E77D0EA63933AA3BC9D /* LiveStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveStatsView.swift; sourceTree = "<group>"; };
 		55BADCD3DE487EF48D8EA6D3 /* RallyScope.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RallyScope.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		59C73106989057BF90B139F0 /* NewMatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMatchView.swift; sourceTree = "<group>"; };
+		6E446CFB904AD727567BAF1D /* DoublesUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoublesUITests.swift; sourceTree = "<group>"; };
 		7449CEB1F87DFCE9124A25E8 /* RallyScopeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RallyScopeApp.swift; sourceTree = "<group>"; };
 		79AD8520CD533402C20BA23D /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCard.swift; sourceTree = "<group>"; };
 		7B4DB729FFD9A3074B862941 /* PlayersListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayersListView.swift; sourceTree = "<group>"; };
@@ -261,6 +263,7 @@
 			isa = PBXGroup;
 			children = (
 				F6A032499D87BAF0A7AFDCFB /* AdditionalFlowsUITests.swift */,
+				6E446CFB904AD727567BAF1D /* DoublesUITests.swift */,
 				9AF97046D23CB6E4749735BE /* PersistenceRelaunchUITests.swift */,
 				24788E95634AF5313D6B7008 /* RallyScopeUITests.swift */,
 			);
@@ -398,6 +401,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				11B60B5787068369CC41FCB4 /* AdditionalFlowsUITests.swift in Sources */,
+				ECBEA96FD179CA14C8CB8BAA /* DoublesUITests.swift in Sources */,
 				3064BA76DE79AB644C764DF9 /* PersistenceRelaunchUITests.swift in Sources */,
 				A6A25543BA401F0506573FB5 /* RallyScopeUITests.swift in Sources */,
 			);
