@@ -148,4 +148,49 @@ final class SeededTiebreakServiceTests: XCTestCase {
         XCTAssertEqual(viaSeedAfterTwoMore.tiebreakPointsA, expectedAfterTwoMore.tiebreakPointsA)
         XCTAssertEqual(viaSeedAfterTwoMore.tiebreakPointsB, expectedAfterTwoMore.tiebreakPointsB)
     }
+
+    /// Independent domain review finding: a *completed* super-tiebreak
+    /// set stores the breaker's final point score in `gamesA`/`gamesB`
+    /// (e.g. 10-7), not a game count, but `applySeed` used to add that
+    /// raw score to `gameSlotsCompleted` for every completed set uniformly
+    /// — live play always advances the slot counter by exactly 1 for a
+    /// super-tiebreak set (`finishSet`'s `.superTiebreak` case). A seed
+    /// representing an already-finished match (two regular sets plus a
+    /// completed super-tiebreak decider, all in `completedSets`, nothing
+    /// current left to play) must derive the identical
+    /// `currentGameSlotIndex` a real point-by-point replay of the same
+    /// match would.
+    func test_seededCompletedSuperTiebreakSetContributesOneSlotNotItsRawScore() {
+        let setup = Fixtures.singlesSetup(format: .bestOf3SuperTiebreakFinal, firstServer: .a)
+
+        // Live replay: A wins set1 6-0, B wins set2 6-0, A wins the super
+        // tiebreak 10-7. (Not using `alternatingTiebreakPoints`: it only
+        // supports a |a-b| <= 1 margin, and 10-7 needs a wider one — kept
+        // safe by never letting A reach 10 before the intended last point.)
+        var replayPoints = (0..<6).flatMap { _ in Fixtures.many(.a, 4) }
+        replayPoints += (0..<6).flatMap { _ in Fixtures.many(.b, 4) }
+        for _ in 0..<7 { replayPoints.append(Fixtures.pt(.a)); replayPoints.append(Fixtures.pt(.b)) }
+        replayPoints += Fixtures.many(.a, 3)
+        let expected = ScoringEngine.matchState(setup: setup, points: replayPoints)
+        XCTAssertTrue(expected.isMatchComplete, "sanity: this replay should have decided the match")
+
+        // The equivalent seed: the whole match already recorded as history.
+        var seededSetup = setup
+        let seed = SeedMatchScore(completedSets: [
+            SeedSetScore(gamesA: 6, gamesB: 0, winner: .a),
+            SeedSetScore(gamesA: 0, gamesB: 6, winner: .b),
+            SeedSetScore(gamesA: 10, gamesB: 7, winner: .a),
+        ])
+        if case .failure(let error) = seed.validate(format: setup.format) {
+            XCTFail("this seed should represent a valid, fully-decided match, got \(error)")
+        }
+        seededSetup.seed = seed
+        let viaSeed = ScoringEngine.matchState(setup: seededSetup, points: [])
+
+        XCTAssertEqual(viaSeed.isMatchComplete, expected.isMatchComplete)
+        XCTAssertEqual(
+            viaSeed.currentGameSlotIndex, expected.currentGameSlotIndex,
+            "a completed super-tiebreak set must contribute exactly one slot, not its raw 10-7 point total"
+        )
+    }
 }

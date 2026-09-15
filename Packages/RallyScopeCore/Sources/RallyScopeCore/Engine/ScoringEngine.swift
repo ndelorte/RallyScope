@@ -68,7 +68,17 @@ struct SimState {
                 wasSuperTiebreakDecider: wasSuperTiebreak, winner: set.winner
             ))
             if set.winner == .a { setsWonA += 1 } else { setsWonB += 1 }
-            gameSlotsCompleted += set.gamesA + set.gamesB
+            // A super-tiebreak-decided set stores the breaker's own point
+            // score in gamesA/gamesB (docs/architecture.md), not a game
+            // count — live play always advances `gameSlotsCompleted` by
+            // exactly 1 for that slot (`finishSet`'s `.superTiebreak`
+            // case), so a seed replaying the same set must match that,
+            // not add the raw point total (independent-review finding:
+            // this was inert today only because reaching a super-tiebreak
+            // final set from a seed always means the match is already
+            // decided, so nothing currently reads the resulting wrong
+            // `currentGameSlotIndex` — but the value itself was wrong).
+            gameSlotsCompleted += wasSuperTiebreak ? 1 : (set.gamesA + set.gamesB)
         }
         currentSetIndex = seed.completedSets.count
         currentSetGamesA = seed.currentSetGamesA
