@@ -85,6 +85,53 @@ public enum SeedValidationError: Error, Equatable, Sendable {
     case tiebreakExpectedButMissing
     case bothGameAndTiebreakPresent
     case completedSetNotActuallyWon
+    case setRecordedAfterMatchAlreadyDecided
+    case currentSetPresentAfterMatchDecided
+}
+
+/// Validation helpers for one completed set's score, checked against the
+/// concrete `ResolvedSetFormat` for its position in the match — never a
+/// format-agnostic generic rule (hardening-sprint finding #3: a bare
+/// "win by >= 2" or "winner = loser + 1" rule accepted scores no format
+/// could actually produce, e.g. a standard set finishing 2-0).
+private enum SeedSetValidation {
+    static func isValidCompletedSet(_ set: SeedSetScore, resolved: ResolvedSetFormat) -> Bool {
+        switch resolved {
+        case .games(let setFormat):
+            return isValidCompletedRegularSet(set, setFormat: setFormat)
+        case .superTiebreak(let points):
+            return isValidFinishedTiebreak(pointsA: set.gamesA, pointsB: set.gamesB, target: points, winByTwo: true, winner: set.winner)
+        }
+    }
+
+    private static func isValidCompletedRegularSet(_ set: SeedSetScore, setFormat: SetFormat) -> Bool {
+        let winnerGames = set.winner == .a ? set.gamesA : set.gamesB
+        let loserGames = set.winner == .a ? set.gamesB : set.gamesA
+        if let tb = set.tiebreak {
+            // A tiebreak-decided set always ends exactly gamesToWin+1 to
+            // the trigger count, and only exists if the format has one.
+            guard let trigger = setFormat.tiebreakAtGamesApiece else { return false }
+            guard loserGames == trigger, winnerGames == trigger + 1 else { return false }
+            return isValidFinishedTiebreak(pointsA: tb.pointsA, pointsB: tb.pointsB, target: setFormat.tiebreakPoints, winByTwo: setFormat.tiebreakWinByTwo, winner: set.winner)
+        }
+        // No tiebreak: both sides must not have reached the trigger count
+        // together (that would have forced a tiebreak instead), the
+        // winner must reach the required games, and the margin must
+        // satisfy win-by-two when the format calls for it.
+        if let trigger = setFormat.tiebreakAtGamesApiece, loserGames >= trigger, winnerGames >= trigger {
+            return false
+        }
+        guard winnerGames >= setFormat.gamesToWin else { return false }
+        return setFormat.winByTwoGames ? (winnerGames - loserGames >= 2) : (winnerGames > loserGames)
+    }
+
+    private static func isValidFinishedTiebreak(pointsA: Int, pointsB: Int, target: Int, winByTwo: Bool, winner: Side) -> Bool {
+        guard pointsA >= 0, pointsB >= 0 else { return false }
+        let winnerPoints = winner == .a ? pointsA : pointsB
+        let loserPoints = winner == .a ? pointsB : pointsA
+        guard winnerPoints >= target else { return false }
+        return winByTwo ? (winnerPoints - loserPoints >= 2) : (winnerPoints > loserPoints)
+    }
 }
 
 extension SeedMatchScore {
@@ -93,17 +140,34 @@ extension SeedMatchScore {
     /// gate against corrupted/invalid imported or hand-crafted state
     /// (docs/testing.md checklist).
     public func validate(format: MatchFormat) -> Result<Void, SeedValidationError> {
-        if completedSets.count >= format.totalSetsPossible { return .failure(.tooManyCompletedSets) }
+        guard completedSets.count <= format.totalSetsPossible else { return .failure(.tooManyCompletedSets) }
         for value in [currentSetGamesA, currentSetGamesB, currentGamePointsA, currentGamePointsB] where value < 0 {
             return .failure(.negativeValue)
         }
-        for set in completedSets {
+
+        var setsWonA = 0
+        var setsWonB = 0
+        for (index, set) in completedSets.enumerated() {
             if set.gamesA < 0 || set.gamesB < 0 { return .failure(.negativeValue) }
-            let winnerGames = set.winner == .a ? set.gamesA : set.gamesB
-            let loserGames = set.winner == .a ? set.gamesB : set.gamesA
-            let looksWon = (set.tiebreak != nil && winnerGames == loserGames + 1)
-                || (set.tiebreak == nil && winnerGames > loserGames && winnerGames - loserGames >= 2)
-            if !looksWon { return .failure(.completedSetNotActuallyWon) }
+            if setsWonA >= format.setsToWinMatch || setsWonB >= format.setsToWinMatch {
+                // The match was already decided by an earlier set — no
+                // further sets should exist.
+                return .failure(.setRecordedAfterMatchAlreadyDecided)
+            }
+            let resolvedForThisSet = format.resolvedFormat(forSetIndex: index)
+            guard SeedSetValidation.isValidCompletedSet(set, resolved: resolvedForThisSet) else {
+                return .failure(.completedSetNotActuallyWon)
+            }
+            if set.winner == .a { setsWonA += 1 } else { setsWonB += 1 }
+        }
+
+        if setsWonA >= format.setsToWinMatch || setsWonB >= format.setsToWinMatch {
+            // Match already decided by the completed sets alone: there
+            // must be no "current set" left to play.
+            let currentSetIsEmpty = currentSetGamesA == 0 && currentSetGamesB == 0
+                && currentGamePointsA == 0 && currentGamePointsB == 0
+                && currentGameAdvantage == nil && currentTiebreak == nil
+            return currentSetIsEmpty ? .success(()) : .failure(.currentSetPresentAfterMatchDecided)
         }
 
         let setIndex = completedSets.count
