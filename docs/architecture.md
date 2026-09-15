@@ -106,10 +106,21 @@ never stores derived score or stats.
 
 ## External dependencies
 
-None used. If one is ever proposed, it must be justified here against:
-value / no native alternative / maintenance / reason. As of this writing:
-**zero third-party dependencies**, matching the strong preference in the
-spec.
+**Zero third-party dependencies in the shipped app or `RallyScopeCore`**,
+matching the strong preference in the spec.
+
+One dev-time-only tool is used to generate the Xcode project itself:
+**XcodeGen** (`yonaskolb/XcodeGen`, MIT, installed via Homebrew), which
+turns `App/project.yml` into `App/RallyScope.xcodeproj`. Justification: (1)
+real value — hand-writing `project.pbxproj` is notoriously easy to corrupt
+with a single syntax slip, and there is no official Apple CLI to scaffold a
+new Xcode project; (2) no reasonable native alternative; (3) actively
+maintained and widely used across the iOS community; (4) it contributes
+nothing to the compiled app — it runs once at project-generation time and
+its output (the `.xcodeproj`) is what actually gets built and is committed
+to the repo, so opening/building the project never requires XcodeGen to be
+installed. Any further dependency must be justified here the same way
+before being added.
 
 ## Extensibility boundaries (not implemented, but not precluded)
 

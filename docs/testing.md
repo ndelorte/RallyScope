@@ -87,32 +87,23 @@ statistics. All 12 are implemented and passing:
 11. first/second serve + double fault mix feeding serve stats — `test_scenario11_firstSecondServeAndDoubleFaultMix`
 12. match where some points are recorded score-only — `test_scenario12_matchWithSomeScoreOnlyPoints`
 
-## What "green" means, and how it's actually run on this machine
+## What "green" means
 
-Normally: `swift test` must exit 0 from `Packages/RallyScopeCore`. On this
-development machine, however, both the default active SDK and SwiftPM's own
-`swift-package` binary are broken independently of Xcode (exact errors
-captured in `progress.md` — an SDK/compiler version mismatch, and a missing
-symbol in `swift-package`'s bundled `BuildServerProtocol.framework`).
-`swiftc` itself works when pointed at the correct SDK, so the suite currently
-runs via `Scripts/run_tests.sh`, which compiles `Sources/RallyScopeCore` into
-a real library module and links the test files (unmodified `import
-RallyScopeCore` code) against it, using a small custom assertion harness
-(`Tests/RallyScopeCoreTests/TestSupport.swift`) instead of XCTest (XCTest's
-full framework isn't present outside Xcode either). This is a documented,
-temporary substitution for the test *runner*, not a weakening of the tests
-themselves — the same 54 test functions / 250 assertions should port to
-`XCTestCase` mechanically once Xcode is installed and working (see
-progress.md NEXT STEP). A test is never weakened, skipped, or deleted merely
-to reach green — if a test fails, either the code or the test's understanding
-of the rule is wrong, and the fix addresses that, documented in
-`progress.md`.
+`swift test` must exit 0 from `Packages/RallyScopeCore`. Now that Xcode is
+installed, this runs for real via genuine `XCTestCase` classes (one per
+suite file, e.g. `GameAndSetScoringTests`) — **59 tests, exit 0**. Earlier
+in this project, before Xcode was installed, this machine's default SDK and
+SwiftPM's `swift-package` binary were both broken independent of Xcode, so
+the suite temporarily ran via a hand-rolled `swiftc` harness with a custom
+assertion layer standing in for XCTest; that workaround (`Scripts/
+run_tests.sh`, `Tests/RallyScopeCoreTests/AllTests.swift`) was deleted once
+real `swift test` started working — full history in `progress.md`
+DECISIONS. A test is never weakened, skipped, or deleted merely to reach
+green — if a test fails, either the code or the test's understanding of the
+rule is wrong, and the fix addresses that, documented in `progress.md`.
 
 ## Blocked layers
 
-Layers 2 and 4 (app unit tests, Simulator visual/accessibility review)
-require Xcode, which is not installed on this machine as of the start of
-this project (see `progress.md` DECISIONS/KNOWN FAILURES). They are
-explicitly marked blocked, not silently skipped. Layer 1 (the scoring
-domain, layer 3's functional fixtures) is fully implemented and green today
-via the `swiftc`-based harness described above.
+None at the domain-test level anymore. App-level unit/UI tests and
+Simulator visual/accessibility review are tracked as they're implemented in
+`progress.md`.
