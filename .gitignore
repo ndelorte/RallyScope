@@ -1,0 +1,6 @@
+.manualbuild/
+.build/
+*.swiftmodule
+.DS_Store
+xcuserdata/
+DerivedData/
