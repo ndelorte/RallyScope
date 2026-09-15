@@ -1,0 +1,115 @@
+name: iOS tests
+
+# Builds the real app and runs it against an iOS Simulator. Split into two
+# jobs on purpose:
+#
+# - `app-unit-tests` runs on every push/PR: fast (no full UI automation),
+#   catches anything that only breaks once SwiftData/SwiftUI are involved
+#   (RallyScopeTests), which Core tests alone can't.
+# - `ui-tests` runs the full XCUITest suite (golden path, doubles flow,
+#   persistence-relaunch, etc.) — each test drives the real Simulator UI
+#   end to end and the whole suite takes several minutes, so it only runs
+#   on demand (workflow_dispatch) or nightly, not on every push.
+#
+# The simulator name is resolved at run time from whatever the runner's
+# Xcode actually has installed (`xcrun simctl list devices available`)
+# instead of a hardcoded device name — GitHub's macOS runner images change
+# their bundled Xcode/simulator set over time, and a hardcoded name (like
+# the 'iPhone 17' used for local development against a specific local
+# Xcode install — see CLAUDE.md) would silently start failing whenever
+# that changes.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch: {}
+  schedule:
+    # Nightly full UI run, 06:00 UTC. Keeps the slow suite from blocking
+    # every push while still catching UI regressions on a regular cadence.
+    - cron: "0 6 * * *"
+
+jobs:
+  app-unit-tests:
+    name: App unit tests (fast)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: App
+        run: xcodegen generate
+
+      - name: Pick an available iPhone simulator
+        id: sim
+        run: |
+          set -euo pipefail
+          NAME=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          names = [d["name"] for runtime in data.values() for d in runtime if d["name"].startswith("iPhone")]
+          if not names:
+              sys.exit("no available iPhone simulator found on this runner")
+          print(sorted(names)[-1])
+          ')
+          echo "Selected simulator: $NAME"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Run app unit tests (RallyScopeTests)
+        working-directory: App
+        run: |
+          xcodebuild test \
+            -project RallyScope.xcodeproj \
+            -scheme RallyScope \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
+            -only-testing:RallyScopeTests
+
+  ui-tests:
+    name: Full UI test suite (slow)
+    runs-on: macos-latest
+    timeout-minutes: 40
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: App
+        run: xcodegen generate
+
+      - name: Pick an available iPhone simulator
+        id: sim
+        run: |
+          set -euo pipefail
+          NAME=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          names = [d["name"] for runtime in data.values() for d in runtime if d["name"].startswith("iPhone")]
+          if not names:
+              sys.exit("no available iPhone simulator found on this runner")
+          print(sorted(names)[-1])
+          ')
+          echo "Selected simulator: $NAME"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Run full UI test suite (RallyScopeUITests)
+        working-directory: App
+        run: |
+          xcodebuild test \
+            -project RallyScope.xcodeproj \
+            -scheme RallyScope \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
+            -only-testing:RallyScopeUITests
+
+      - name: Upload UI test result bundle (screenshots, logs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-test-results
+          path: /Users/runner/Library/Developer/Xcode/DerivedData/**/Logs/Test/*.xcresult
+          retention-days: 14

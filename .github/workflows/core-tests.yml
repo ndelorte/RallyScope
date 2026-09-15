@@ -1,0 +1,26 @@
+name: Core tests
+
+# Fast CI: the domain layer (Packages/RallyScopeCore) is pure Swift with
+# zero UIKit/SwiftUI/SwiftData imports (see CLAUDE.md), so this runs
+# `swift test` directly via SwiftPM — no Xcode project generation, no
+# simulator boot, no XcodeGen. This is the workflow every push/PR must
+# pass; it's expected to finish in well under a minute.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  swift-test:
+    name: swift test (RallyScopeCore)
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Swift version
+        run: swift --version
+
+      - name: Run RallyScopeCore test suite
+        working-directory: Packages/RallyScopeCore
+        run: swift test
