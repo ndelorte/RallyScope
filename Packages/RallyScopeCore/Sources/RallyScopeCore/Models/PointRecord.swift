@@ -96,6 +96,13 @@ public struct PointRecord: Identifiable, Codable, Sendable, Equatable {
         }
         if let detail {
             if detail.outcome == .doubleFault {
+                // `isDoubleFault` is the single source of truth (it's the
+                // only signal available in score-only mode, where there
+                // may be no detail at all); whenever a detail *is*
+                // present, it must agree with it in both directions.
+                guard isDoubleFault else {
+                    return .failure(.doubleFaultOutcomeMismatch)
+                }
                 // Double fault always awards the returner (opponent of the
                 // faulting side).
                 guard detail.producingSide == winner.opponent else {

@@ -58,17 +58,33 @@ public enum StatsEngine {
                 if winner == side { apply(\.matchPointsConverted, to: side, in: &stats, delta: 1) }
             }
 
+            // `isDoubleFault` is the single source of truth for both the
+            // side- and player-level tallies (hardening-sprint finding
+            // #4) — it's the only signal guaranteed present in score-only
+            // mode, and `PointRecord.validate()` now enforces that
+            // `detail.outcome == .doubleFault` can never disagree with it
+            // whenever a detail is present. Reading the two independently
+            // for different totals is exactly what let them diverge.
             if point.isDoubleFault {
                 apply(\.doubleFaults, to: loser, in: &stats, delta: 1)
+                // Defense in depth: only attribute to a player when the
+                // detail actually agrees this was the double fault (an
+                // unvalidated/malformed record could have `isDoubleFault`
+                // true alongside a detail describing something else).
+                if let detail = point.detail, detail.outcome == .doubleFault, let byPlayer = detail.byPlayer {
+                    var tally = stats.playerTallies[byPlayer, default: PlayerOutcomeTally()]
+                    tally.doubleFaults += 1
+                    stats.playerTallies[byPlayer] = tally
+                }
             }
 
-            if let detail = point.detail {
+            if let detail = point.detail, detail.outcome != .doubleFault {
                 switch detail.outcome {
                 case .ace: apply(\.aces, to: detail.producingSide, in: &stats, delta: 1)
                 case .winner: apply(\.winners, to: detail.producingSide, in: &stats, delta: 1)
                 case .forcedError: apply(\.forcedErrors, to: detail.producingSide, in: &stats, delta: 1)
                 case .unforcedError: apply(\.unforcedErrors, to: detail.producingSide, in: &stats, delta: 1)
-                case .doubleFault: break // already counted above via point.isDoubleFault
+                case .doubleFault: break // excluded by the condition above
                 }
                 if let byPlayer = detail.byPlayer {
                     var tally = stats.playerTallies[byPlayer, default: PlayerOutcomeTally()]
@@ -77,7 +93,7 @@ public enum StatsEngine {
                     case .winner: tally.winners += 1
                     case .forcedError: tally.forcedErrors += 1
                     case .unforcedError: tally.unforcedErrors += 1
-                    case .doubleFault: tally.doubleFaults += 1
+                    case .doubleFault: break // excluded by the condition above
                     }
                     stats.playerTallies[byPlayer] = tally
                 }
