@@ -15,8 +15,18 @@ extension MatchRecord {
     /// must survive the app being killed, so we never rely on autosave.
     @discardableResult
     private func persist() -> Bool {
+        // `try modelContext?.save()` alone would short-circuit to `nil`
+        // when `modelContext` is nil — silently skipping the save *without
+        // throwing*, so the `catch` below would never run and this would
+        // wrongly report success. A record with no context (not yet
+        // inserted, or its context reference cleared) must be treated as a
+        // real persistence failure, not a no-op success.
+        guard let modelContext else {
+            lastPersistenceError = "No se pudo guardar el partido: no hay un contexto de datos activo."
+            return false
+        }
         do {
-            try modelContext?.save()
+            try modelContext.save()
             lastPersistenceError = nil
             return true
         } catch {

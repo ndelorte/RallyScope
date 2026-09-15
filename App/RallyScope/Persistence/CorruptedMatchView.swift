@@ -69,6 +69,10 @@ struct CorruptedMatchView: View {
                     try modelContext.save()
                     dismiss()
                 } catch {
+                    // See PlayersListView.delete(at:) for why this rollback
+                    // matters: a @Query-backed list already reflects an
+                    // unsaved delete.
+                    modelContext.rollback()
                     deleteErrorMessage = "No se pudo eliminar el partido: \(error.localizedDescription)"
                 }
             }

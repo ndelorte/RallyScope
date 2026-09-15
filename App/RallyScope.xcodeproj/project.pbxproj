@@ -21,6 +21,7 @@
 		4E73A3DC5D98C865753B09BB /* FormatOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21E3F01BA7A742693C376F53 /* FormatOption.swift */; };
 		5129B0EDF4969D160323153E /* RallyScopeCore in Frameworks */ = {isa = PBXBuildFile; productRef = A0FF9724226026B93BECE367 /* RallyScopeCore */; };
 		55EB683E3B82D0B0D9F9DD08 /* MatchExporterCSVHardeningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97BF018FFBF373D85256C79B /* MatchExporterCSVHardeningTests.swift */; };
+		5C02769021958F40E2F49033 /* PersistenceFailureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B424ACD95780582DE4AB1D6 /* PersistenceFailureTests.swift */; };
 		5CBAA284289E136FAB356CFD /* CorruptedMatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C48305102C11D5972F25D228 /* CorruptedMatchView.swift */; };
 		5D3889AAFBD25CB7E6E02D43 /* ServerCorrectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B40164B46B5EAB753B51D5 /* ServerCorrectionSheet.swift */; };
 		5F2A31550C53CB7CA464B0C9 /* PointEditSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20DD9AAD9403C9FD257C89E4 /* PointEditSheet.swift */; };
@@ -80,6 +81,7 @@
 		31FFFC157D450306D1C2698B /* SeedScoreDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedScoreDraft.swift; sourceTree = "<group>"; };
 		33458471109CF60935658D4C /* PlayerEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEntity.swift; sourceTree = "<group>"; };
 		3B09733E57214A79397A699C /* PlayerEntityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEntityTests.swift; sourceTree = "<group>"; };
+		3B424ACD95780582DE4AB1D6 /* PersistenceFailureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceFailureTests.swift; sourceTree = "<group>"; };
 		3BD544F2A4B2E525831CC7BA /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 		3CEE314C0C2FAABD534616DC /* RallyScopeCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RallyScopeCore; path = ../Packages/RallyScopeCore; sourceTree = SOURCE_ROOT; };
 		3D95A77887117E9108E27D4A /* LiveScoringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveScoringView.swift; sourceTree = "<group>"; };
@@ -278,6 +280,7 @@
 				A649443D48BAAB1ED14FDA85 /* MatchExporterTests.swift */,
 				B6A61AD8D53B2EBF5C9637BF /* MatchRecordCorruptionTests.swift */,
 				02CF6B46B36BB2662C6B64F8 /* MatchRecordTests.swift */,
+				3B424ACD95780582DE4AB1D6 /* PersistenceFailureTests.swift */,
 				3B09733E57214A79397A699C /* PlayerEntityTests.swift */,
 				A8ED08F22E23DCB1DB336E11 /* UndoAfterCompletionTests.swift */,
 			);
@@ -416,6 +419,7 @@
 				1AB751F0CAEC85A52CB70A44 /* MatchExporterTests.swift in Sources */,
 				4589CB5875E56041B2495BDE /* MatchRecordCorruptionTests.swift in Sources */,
 				BB29F2B1007A3F549D24ADCB /* MatchRecordTests.swift in Sources */,
+				5C02769021958F40E2F49033 /* PersistenceFailureTests.swift in Sources */,
 				EC6C2A184440E12454D6BEC0 /* PlayerEntityTests.swift in Sources */,
 				A8733192BF300EBEBBCCE76A /* UndoAfterCompletionTests.swift in Sources */,
 			);

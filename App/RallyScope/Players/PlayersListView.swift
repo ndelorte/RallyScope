@@ -84,6 +84,11 @@ struct PlayersListView: View {
         do {
             try modelContext.save()
         } catch {
+            // Undo the pending delete: a @Query-backed list already reflects
+            // an unsaved delete immediately, so without this the row would
+            // vanish from the UI in this same session despite the record
+            // still being physically present in the store.
+            modelContext.rollback()
             deleteErrorMessage = "No se pudo eliminar el jugador: \(error.localizedDescription)"
         }
     }
