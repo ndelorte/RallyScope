@@ -55,9 +55,15 @@ enum MatchExporter {
 
     static func writeCSV(match: MatchRecord, players: [PlayerEntity]) throws -> URL {
         let stats = match.statistics
+        func playerName(_ id: PlayerID?) -> String? {
+            guard let id else { return nil }
+            return players.first(where: { $0.id == id })?.name
+        }
         func name(_ side: Side) -> String {
             let team = match.setup.participants.team(for: side)
-            return players.first(where: { $0.id == team.first })?.name ?? "Jugador \(side.rawValue.uppercased())"
+            let first = playerName(team.first) ?? "Jugador \(side.rawValue.uppercased())"
+            guard let second = playerName(team.second) else { return first }
+            return "\(first) / \(second)"
         }
         var lines = ["Métrica,\(csvField(name(.a))),\(csvField(name(.b)))"]
         let rows: [(String, KeyPath<SideStatistics, Int>)] = [
@@ -86,8 +92,14 @@ enum MatchExporter {
         return url
     }
 
+    /// RFC 4180-style escaping: quote the field if it contains a comma, a
+    /// quote, or a newline; double any internal quotes.
     private static func csvField(_ value: String) -> String {
-        value.contains(",") ? "\"\(value)\"" : value
+        guard value.contains(",") || value.contains("\"") || value.contains("\n") || value.contains("\r") else {
+            return value
+        }
+        let escaped = value.replacingOccurrences(of: "\"", with: "\"\"")
+        return "\"\(escaped)\""
     }
 
     private static func temporaryURL(name: String, ext: String) -> URL {
