@@ -12,10 +12,7 @@ let package = Package(
         .library(name: "RallyScopeCore", targets: ["RallyScopeCore"])
     ],
     targets: [
-        .target(
-            name: "RallyScopeCore",
-            swiftSettings: [.swiftLanguageMode(.v5)]
-        ),
+        .target(name: "RallyScopeCore"),
         .testTarget(
             name: "RallyScopeCoreTests",
             dependencies: ["RallyScopeCore"]

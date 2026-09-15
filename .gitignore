@@ -4,3 +4,6 @@
 .DS_Store
 xcuserdata/
 DerivedData/
+.screenshots/
+App/RallyScope.xcodeproj/xcuserdata/
+App/RallyScope.xcodeproj/project.xcworkspace/xcuserdata/
