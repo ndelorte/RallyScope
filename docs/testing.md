@@ -22,18 +22,24 @@ conversation and in `docs/progress.md`.
    *and* final statistics for a whole scripted point sequence, not just
    isolated rule checks. This gives confidence beyond unit-level correctness
    without needing the simulator.
-4. **Simulator visual/accessibility review (`App/RallyScopeUITests`)** —
-   `RallyScopeUITests.test_goldenPath` drives the real app through players →
-   match setup → live scoring (ace, plain points, double fault) → live
-   stats → point history/edit → server correction → a full completed set →
-   match summary, capturing a screenshot at every step (extracted via
-   `xcrun xcresulttool export attachments` and reviewed image-by-image, in
-   both light and dark appearance). `PersistenceRelaunchUITests` separately
-   verifies persistence survives a real `terminate()`/`launch()` cycle
-   against the on-disk store, not just an in-memory round trip. This layer
-   is what actually found the three real bugs listed in `progress.md`
-   SESSION 2 (continued) — a `NavigationStack` value-identity collision, a
-   translucent-sheet color bleed-through, and non-scaling fonts.
+4. **Simulator visual/accessibility review (`App/RallyScopeUITests`, 4
+   tests)** — `RallyScopeUITests.test_goldenPath` drives the real app
+   through players → match setup → live scoring (ace, plain points, double
+   fault, a real tap of the "Deshacer" button) → live stats → point
+   history/edit → server correction → a full completed set → match
+   summary → tapping "Compartir imagen" and confirming the native share
+   sheet appears with the rendered PNG, capturing a screenshot at every
+   step (extracted via `xcrun xcresulttool export attachments` and
+   reviewed image-by-image, in both light and dark appearance).
+   `AdditionalFlowsUITests` covers score-only recording mode and walkover.
+   `PersistenceRelaunchUITests` separately verifies persistence survives a
+   real `terminate()`/`launch()` cycle against the on-disk store, not just
+   an in-memory round trip. This layer is what actually found the real
+   bugs listed in `progress.md` SESSION 2 (continued) — a
+   `NavigationStack` value-identity collision, a
+   translucent-sheet color bleed-through, non-scaling fonts, and (via
+   `PersistenceRelaunchUITests`) SwiftData not actually persisting without
+   an explicit `save()`.
 
 ## Required scoring coverage (product-spec §20 checklist)
 

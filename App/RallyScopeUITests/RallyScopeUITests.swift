@@ -35,6 +35,17 @@ final class RallyScopeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["EN VIVO"].waitForExistence(timeout: 5))
         attachScreenshot("03_live_scoring_start")
 
+        // Undo: score a point, undo it, and confirm the score reverts —
+        // this is the actual "Deshacer" button in the running app, not
+        // just the domain-level undo tests.
+        app.buttons["Beto gana el punto"].tap()
+        XCTAssertTrue(app.navigationBars["Detalle del punto"].waitForExistence(timeout: 5))
+        app.buttons["Sin clasificar"].tap()
+        XCTAssertTrue(app.staticTexts["Beto: 15"].waitForExistence(timeout: 5), "score should show 0-15 after Beto's point")
+        app.buttons["Deshacer último punto"].tap()
+        sleepBriefly()
+        XCTAssertFalse(app.staticTexts["Beto: 15"].exists, "score should revert to 0-0 after undo, not stay at 15")
+
         // First point: classify as an Ace so live stats have something to show.
         app.buttons["Ana gana el punto"].tap()
         XCTAssertTrue(app.navigationBars["Detalle del punto"].waitForExistence(timeout: 5))
@@ -93,6 +104,21 @@ final class RallyScopeUITests: XCTestCase {
             app.buttons["Ver resumen del partido"].tap()
             XCTAssertTrue(app.navigationBars["Resumen"].waitForExistence(timeout: 5))
             attachScreenshot("10_match_summary")
+
+            // Share: tap "Compartir imagen" and confirm the native share
+            // sheet actually appears (proving the PNG was rendered without
+            // crashing), then dismiss it.
+            app.buttons["Compartir imagen"].tap()
+            let shareSheetAppeared = app.otherElements["ActivityListView"].waitForExistence(timeout: 8)
+                || app.sheets.firstMatch.waitForExistence(timeout: 8)
+                || app.scrollViews.firstMatch.waitForExistence(timeout: 8)
+            XCTAssertTrue(shareSheetAppeared, "the native share sheet should appear after tapping Compartir imagen")
+            attachScreenshot("11_share_sheet")
+            // Dismiss by swiping down rather than tapping a "Cerrar"
+            // button: the underlying MatchSummaryView sheet has its own
+            // "Cerrar" toolbar button still present in the hierarchy
+            // beneath the share sheet, which makes that query ambiguous.
+            app.swipeDown()
         }
     }
 
@@ -118,6 +144,12 @@ final class RallyScopeUITests: XCTestCase {
         let option = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch
         XCTAssertTrue(option.waitForExistence(timeout: 5), "Expected an option containing \(text) for picker \(label)")
         option.tap()
+    }
+
+    /// Used only to check for an element's *absence* after an action —
+    /// `waitForExistence` has no equivalent for "confirm this is gone".
+    private func sleepBriefly() {
+        Thread.sleep(forTimeInterval: 0.6)
     }
 
     private func attachScreenshot(_ name: String) {

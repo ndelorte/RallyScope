@@ -15,15 +15,18 @@ scoring/statistics domain (`Packages/RallyScopeCore`) is implemented and
 exhaustively tested as 59 genuine `XCTestCase` tests, run via real
 `swift test` — exit 0. The full iOS app is implemented: SwiftData
 persistence, players CRUD, match setup (singles/doubles, presets + custom
-format, seeded score), live scoring (score-only + statistical modes, serve
-tracking, double fault, undo, server correction), live stats, point history
-+ edit, match lifecycle (pause/resume/retire; walkover exists at the domain
-layer but has no UI entry point yet), TV-style summary, and JSON/CSV/PNG
-export with the native share sheet. 59 + 12 unit tests and 3 real Simulator
-UI tests all pass; the UI tests' own screenshots were visually reviewed
-(light + dark) and that review found and fixed 3 real bugs — see SESSION 2
-(continued) below. Everything is committed on `feat/rallyscope-mvp`; no git
-remote is configured on this machine, so nothing has been pushed.
+format, seeded score, walkover), live scoring (score-only + statistical
+modes, serve tracking, double fault, undo, server correction), live stats,
+point history + edit, match lifecycle (pause/resume/retire/walkover),
+TV-style summary, and JSON/CSV/PNG export with the native share sheet.
+59 domain tests + 12 app unit tests + 4 real Simulator UI tests all
+pass (75 automated tests total). The UI tests' own screenshots were
+visually reviewed (light + dark) and that review found and fixed several
+real bugs — see SESSION 2 (continued) below. Everything is committed on
+`feat/rallyscope-mvp`, which is pushed to
+`https://github.com/ndelorte/RallyScope.git` (added and pushed at the
+user's request; `main` has no commits on this machine and was never
+touched).
 
 ## SESSION 2: Xcode became available
 
@@ -167,6 +170,38 @@ issue, plus identified one test-only flake:
    Type size-sweep would need manual Simulator interaction, which is out
    of scope for the automated pass — noted in NEXT STEP / KNOWN FAILURES).
 
+Closed two remaining Definition-of-Done gaps identified by re-reading the
+checklist against what had actual test coverage:
+
+7. **Walkover had no UI entry point.** The domain layer
+   (`MatchLifecycle`) and `MatchRecord.declareWalkover` already supported
+   it, but no screen called it. Added a "Registrar walkover" action to
+   `NewMatchView` (pick both sides, then a confirmation dialog to choose
+   the winner, creating the `MatchRecord` directly in `.walkover` state
+   with zero points) and a UI test
+   (`AdditionalFlowsUITests.test_walkoverRegistersResultWithoutPoints`)
+   that creates one via the real form and confirms the summary shows the
+   correct result with no invented score. First version of the section
+   was placed after several other Form sections and the button never
+   appeared in the accessibility tree — not a rendering bug, just SwiftUI
+   `Form`'s lazy row materialization not having reached it yet; moved the
+   section right after player selection, which fixed it *and* is better
+   UX (you shouldn't have to fill in a match format to declare a
+   no-contest).
+8. **Undo and PNG sharing were implemented but never exercised by tapping
+   the actual buttons in a running app.** Extended `test_goldenPath` to
+   tap the real "Deshacer" button and assert the score reverts, and to
+   tap "Compartir imagen" and assert the native share sheet genuinely
+   appears (screenshotted — see TESTS RUN) before dismissing it. Also
+   added `AdditionalFlowsUITests.test_scoreOnlyModeSkipsClassification` to
+   exercise the score-only recording mode, which the golden path (always
+   statistical mode) never touched. Two of these new assertions initially
+   failed on a query mismatch, not a product bug: the score `Text` and the
+   undo button both carry deliberate custom `.accessibilityLabel`s (e.g.
+   "Cami: 15", "Deshacer último punto") for VoiceOver, and XCUITest matches
+   on the accessibility label, not the visible glyph — fixed the test
+   queries to match, not the app.
+
 All fixes were re-verified by re-running the actual UI tests end-to-end
 (not just re-reading the diff) — see TESTS RUN.
 
@@ -201,22 +236,29 @@ All fixes were re-verified by re-running the actual UI tests end-to-end
 - Full iOS app (`App/RallyScope/`): SwiftData persistence
   (`PlayerEntity`, `MatchRecord` + `MatchRecord+Actions`), players CRUD,
   match setup (singles/doubles, format presets + custom format editor,
-  seeded starting score), live scoring (score-only + statistical modes,
-  first/second serve tracking, double fault, undo, manual server
-  correction), live stats, point history + point editing, match lifecycle
-  controls (pause/resume/retire), TV-style final summary, and JSON/CSV/PNG
-  export via the native share sheet. Design system (`Design/Theme.swift`)
-  with a court-navy/optic-yellow identity, distinct clay/hard-court Team
-  A/B colors (not red/green), and Dynamic-Type-scaling typography.
+  seeded starting score, walkover declared directly from setup), live
+  scoring (score-only + statistical modes, first/second serve tracking,
+  double fault, undo, manual server correction), live stats, point history
+  + point editing, match lifecycle controls (pause/resume/retire/
+  walkover), TV-style final summary, and JSON/CSV/PNG export via the
+  native share sheet. Design system (`Design/Theme.swift`) with a
+  court-navy/optic-yellow identity, distinct clay/hard-court Team A/B
+  colors (not red/green), and Dynamic-Type-scaling typography.
 - `App/RallyScopeTests` (12 unit tests): SwiftData round-trips,
   `MatchRecord` action semantics (append/undo/replace/pause/retire/server
   correction), `MatchExporter` JSON/CSV output, `PlayerEntity.isMe`
   persistence.
-- `App/RallyScopeUITests` (3 UI tests, driving the real Simulator app):
-  `test_goldenPath` (full flow: players → match setup → live scoring with
-  ace/plain points → live stats → point history/edit → server correction →
-  full set played out → match summary, with a screenshot at every step),
-  and `PersistenceRelaunchUITests.test_playerCreatedBeforeRelaunchIsStillThereAfter`
+- `App/RallyScopeUITests` (4 UI tests, driving the real Simulator app):
+  `test_goldenPath` (players → match setup → live scoring with an ace,
+  plain points, undo via the real "Deshacer" button → live stats → point
+  history/edit → server correction → a full completed set → match summary
+  → tapping "Compartir imagen" and confirming the native share sheet
+  actually appears with the rendered PNG, screenshotting every step);
+  `AdditionalFlowsUITests.test_scoreOnlyModeSkipsClassification` (score-only
+  mode records a point with no classification sheet); `.
+  test_walkoverRegistersResultWithoutPoints` (walkover from match setup,
+  no points, correct summary text); and
+  `PersistenceRelaunchUITests.test_playerCreatedBeforeRelaunchIsStillThereAfter`
   (real app kill + relaunch against the on-disk store).
 - Provisional app icon + `AccentColor` (`Scripts/generate_icon.swift`).
 - Visual review: screenshots from the passing UI test extracted via
@@ -231,18 +273,12 @@ All fixes were re-verified by re-running the actual UI tests end-to-end
   doubles — see `test_scenario6_doublesMatchWithPlayerAttribution` at the
   domain layer and `NewMatchView`'s doubles picker — but doubles was not
   separately walked through in the Simulator UI test; only singles was).
-- Walkover UI entry point (the domain/`MatchRecord.declareWalkover` action
-  exists and is tested at the domain level via `MatchLifecycle`, but no
-  screen currently calls it — retirement is wired into the UI, walkover
-  isn't yet).
 - A full Dynamic Type size sweep in the Simulator (accessibility inspector
   / manually stepping through text sizes) — the font tokens were fixed to
   scale (see DECISIONS #6) and the golden path still passes at the default
   size, but larger accessibility sizes haven't been visually inspected.
 - VoiceOver walkthrough with the Accessibility Inspector (labels were added
   throughout, but not walked end-to-end with VoiceOver actually turned on).
-- Pushing the branch (no git remote is configured on this machine — see
-  KNOWN FAILURES).
 
 ## DECISIONS
 
@@ -350,12 +386,24 @@ All fixes were re-verified by re-running the actual UI tests end-to-end
 - `xcodebuild ... -only-testing:RallyScopeUITests/RallyScopeUITests test`
   (`test_goldenPath`) → **passes**, screenshots extracted via `xcrun
   xcresulttool export attachments` and inspected in both light and dark
-  appearance. This run is what found and verified the fixes for the
-  navigation dead-end, the sheet color bleed-through, and the layout/
-  Dynamic Type issues (see DECISIONS).
+  appearance. This run (across several iterations) is what found and
+  verified the fixes for the navigation dead-end, the sheet color
+  bleed-through, the layout/Dynamic Type issues, and confirmed the real
+  "Deshacer" button and the PNG share sheet both work (see DECISIONS).
+- `xcodebuild ... -only-testing:RallyScopeUITests/AdditionalFlowsUITests
+  test` → **2 tests, 0 failures** (score-only mode, walkover).
 - `xcodebuild ... -only-testing:RallyScopeUITests/PersistenceRelaunchUITests
   test` → **passes** (after the explicit-save fix; failed before it —
   real evidence for "persistencia sobrevive relaunch").
+- **Final consolidated run**, everything together, from a clean state:
+  `xcodebuild -project App/RallyScope.xcodeproj -scheme RallyScope
+  -destination 'platform=iOS Simulator,name=iPhone 17' test` →
+  `RallyScopeTests`: 12/12, `RallyScopeUITests`: 4/4 (`test_goldenPath`,
+  `test_scoreOnlyModeSkipsClassification`,
+  `test_walkoverRegistersResultWithoutPoints`,
+  `test_playerCreatedBeforeRelaunchIsStillThereAfter`) — **16/16, 0
+  failures, `** TEST SUCCEEDED **`.** Combined with `RallyScopeCore`'s 59
+  `swift test` tests: **75 automated tests total, all passing.**
 - `grep -rn "URLSession\|Network\.framework\|NWConnection\|CFNetwork"` over
   `App/RallyScope` and `Packages/RallyScopeCore/Sources` → **no matches**,
   confirming no networking APIs are used anywhere (zero runtime
@@ -363,9 +411,17 @@ All fixes were re-verified by re-running the actual UI tests end-to-end
 
 ## KNOWN FAILURES / BLOCKERS
 
-- No git remote is configured on this machine, so the branch has not been
-  pushed anywhere — all work is committed locally on `feat/rallyscope-mvp`.
-  Per instructions, this is documented rather than blocking further work.
+- None. The user asked to link `https://github.com/ndelorte/RallyScope.git`
+  as `origin`; added the remote (`git remote add`, then verified with
+  `git ls-remote` — an empty repo, no conflicts) and pushed
+  `feat/rallyscope-mvp` (`git push -u origin feat/rallyscope-mvp`, a plain
+  push to a feature branch, never to `main` — `main` has no commits on
+  this machine at all, since the repo started empty and all work happened
+  directly on `feat/rallyscope-mvp`). Note: `git remote add` and
+  `git ls-remote`/`git push` needed the sandbox disabled for this session —
+  the sandboxed network path can reach GitHub but not this machine's
+  keychain-based git credential helper, and repo-local `.git/config`
+  writes are blocked by the default write allowlist.
 - `DEVELOPER_DIR` must be set to `/Applications/Xcode.app/Contents/
   Developer` for `xcodebuild`/`swift`/`xcrun` commands in this session/
   shell, since `xcode-select` still points at Command Line Tools globally

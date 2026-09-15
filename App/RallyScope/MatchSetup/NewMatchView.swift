@@ -21,12 +21,14 @@ struct NewMatchView: View {
     @State private var isPresentingNewPlayer = false
     @State private var validationMessage: String?
     @State private var createdMatch: MatchRecord?
+    @State private var isShowingWalkoverConfirm = false
 
     var body: some View {
         NavigationStack {
             Form {
                 kindSection
                 participantsSection
+                walkoverSection
                 formatSection
                 if formatOption == .custom { customFormatSection }
                 firstServerSection
@@ -57,6 +59,26 @@ struct NewMatchView: View {
             .navigationDestination(item: $createdMatch) { match in
                 LiveScoringView(match: match)
             }
+            .confirmationDialog("¿Quién gana por walkover?", isPresented: $isShowingWalkoverConfirm, titleVisibility: .visible) {
+                if let teamAFirst {
+                    Button("\(teamAFirst.name) gana") { startWalkover(winner: .a) }
+                }
+                if let teamBFirst {
+                    Button("\(teamBFirst.name) gana") { startWalkover(winner: .b) }
+                }
+                Button("Cancelar", role: .cancel) {}
+            }
+        }
+    }
+
+    private var walkoverSection: some View {
+        Section {
+            Button("Registrar walkover", role: .destructive) {
+                isShowingWalkoverConfirm = true
+            }
+            .disabled(teamAFirst == nil || teamBFirst == nil)
+        } footer: {
+            Text("Usalo cuando el partido no se juega y hay que registrar un resultado sin inventar puntos.")
         }
     }
 
@@ -190,6 +212,33 @@ struct NewMatchView: View {
     private func gamePointLabel(_ value: Int) -> String { ["0", "15", "30", "40"][value] }
 
     // MARK: Actions
+
+    private func startWalkover(winner: Side) {
+        guard let teamAFirst, let teamBFirst else { return }
+        if matchKind == .doubles, teamASecond == nil || teamBSecond == nil {
+            validationMessage = "En dobles hacen falta dos jugadores por equipo."
+            return
+        }
+        let format = formatOption.makeFormat(custom: customFormat)
+        let setup: MatchSetup
+        if matchKind == .singles {
+            setup = .singles(playerA: teamAFirst.id, playerB: teamBFirst.id, format: format, firstServer: .a)
+        } else {
+            guard let teamASecond, let teamBSecond else { return }
+            setup = .doubles(
+                teamA: Team(first: teamAFirst.id, second: teamASecond.id),
+                teamB: Team(first: teamBFirst.id, second: teamBSecond.id),
+                format: format,
+                firstServer: PlayerRef(side: .a, slot: .first),
+                teamAFirstServerSlot: .first,
+                teamBFirstServerSlot: .first
+            )
+        }
+        let match = MatchRecord(setup: setup, lifecycle: .walkover(winner: winner), recordingMode: recordingMode)
+        modelContext.insert(match)
+        try? modelContext.save()
+        dismiss()
+    }
 
     private func start() {
         guard let teamAFirst, let teamBFirst else {
