@@ -278,13 +278,14 @@ struct NewMatchView: View {
             case teamBFirst.id: firstServerRef = PlayerRef(side: .b, slot: .first)
             default: firstServerRef = PlayerRef(side: .b, slot: .second)
             }
+            let slots = DoublesServingSlots.compute(firstServer: firstServerRef)
             setup = .doubles(
                 teamA: Team(first: teamAFirst.id, second: teamASecond.id),
                 teamB: Team(first: teamBFirst.id, second: teamBSecond.id),
                 format: format,
                 firstServer: firstServerRef,
-                teamAFirstServerSlot: .first,
-                teamBFirstServerSlot: .first,
+                teamAFirstServerSlot: slots.teamA,
+                teamBFirstServerSlot: slots.teamB,
                 seed: seed
             )
         }
