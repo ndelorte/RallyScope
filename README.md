@@ -96,6 +96,13 @@ Si se modifica `App/project.yml`, regenerar el proyecto con `xcodegen generate` 
 - Pendiente: las estadísticas por jugador en dobles se calculan pero no se muestran; un partido terminado reabierto desde la lista no permite editar puntos; falta una revisión completa de accesibilidad (Dynamic Type y VoiceOver).
 - La bitácora con errores encontrados, correcciones y límites conocidos está en [progreso](docs/progress.md), y la estrategia de pruebas en [testing](docs/testing.md).
 
+## Qué aprendí
+
+- **Guardar los hechos y calcular el resto.** Con la lista de puntos como única fuente, deshacer y corregir dejan de ser casos especiales: se cambia la lista y se recalcula. Con contadores habría que revertir a mano cada game, set y estadística.
+- **Los tests en verde no prueban que no haya errores.** Con toda la suite pasando, la app aceptaba arrancar un partido en un tie-break ya terminado (10-2) y podía darle el set al jugador equivocado. Apareció al revisar las reglas buscando estados imposibles, y quedó cubierto con tests nuevos.
+- **Un error silencioso es peor que uno visible.** Usar `try?` al guardar escondía las fallas: la app seguía como si el punto se hubiera guardado. Ahora avisa.
+- **Separar las reglas de la interfaz.** Con el motor en un paquete sin pantallas ni base de datos, las reglas del tenis se prueban sin simulador.
+
 ## Cómo se hizo
 
 Lo desarrolló Nicolas Delorte, estudiante de Ingeniería en Sistemas (UTN FRBA), con asistencia de IA: los commits figuran con Claude como coautor.
