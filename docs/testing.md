@@ -9,20 +9,20 @@ conversation and in `docs/progress.md`.
 ## Layers
 
 1. **`RallyScopeCoreTests` (XCTest, `swift test`)** — the scoring/statistics
-   domain. Runnable with only Command Line Tools (no Xcode needed), since
+   domain. Runnable without a Simulator (needs a Swift toolchain with XCTest, e.g. Xcode's), since
    the package has no UIKit/SwiftUI/SwiftData dependency. This is where the
-   bulk of correctness rigor lives, per product-spec §20. **59 tests,
+   bulk of correctness rigor lives, per product-spec §20. **103 tests,
    exit 0.**
 2. **App unit tests (`App/RallyScopeTests`, Xcode/XCTest)** — SwiftData
    persistence round-trips, `MatchRecord` action semantics (append/undo/
    replace/pause/retire/server-correction), `MatchExporter` JSON/CSV
-   output, `PlayerEntity.isMe`. **12 tests, exit 0.**
+   output, `PlayerEntity.isMe`. **36 tests, exit 0.**
 3. **UI/functional simulation tests** — scripted full matches (product-spec
    §23) exercised as `RallyScopeCoreTests` fixtures that assert final score
    *and* final statistics for a whole scripted point sequence, not just
    isolated rule checks. This gives confidence beyond unit-level correctness
    without needing the simulator.
-4. **Simulator visual/accessibility review (`App/RallyScopeUITests`, 4
+4. **Simulator visual/accessibility review (`App/RallyScopeUITests`, 7
    tests)** — `RallyScopeUITests.test_goldenPath` drives the real app
    through players → match setup → live scoring (ace, plain points, double
    fault, a real tap of the "Deshacer" button) → live stats → point
@@ -109,7 +109,7 @@ statistics. All 12 are implemented and passing:
 
 `swift test` must exit 0 from `Packages/RallyScopeCore`. Now that Xcode is
 installed, this runs for real via genuine `XCTestCase` classes (one per
-suite file, e.g. `GameAndSetScoringTests`) — **59 tests, exit 0**. Earlier
+suite file, e.g. `GameAndSetScoringTests`) — **103 tests, exit 0**. Earlier
 in this project, before Xcode was installed, this machine's default SDK and
 SwiftPM's `swift-package` binary were both broken independent of Xcode, so
 the suite temporarily ran via a hand-rolled `swiftc` harness with a custom

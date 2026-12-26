@@ -47,10 +47,10 @@ La app consume `RallyScopeCore` y guarda, con SwiftData, la configuración del p
 
 ## Decisiones técnicas
 
-- **El partido es una secuencia de puntos.** El score nunca se guarda ni se modifica como contador: se recalcula recorriendo los puntos. Deshacer es quitar el último y recalcular; editar es cambiar uno y recalcular.
+- **El partido es una secuencia de puntos.** El score actual no se guarda ni se modifica como contador: se recalcula a partir de la configuración (que incluye el marcador inicial, si el partido ya estaba empezado) y de la lista de puntos. Deshacer es quitar el último y recalcular; editar es cambiar uno y recalcular.
 - **El motor está separado de la interfaz.** `RallyScopeCore` no importa SwiftUI, UIKit ni SwiftData, se prueba con `swift test` sin simulador y queda disponible para otras plataformas de Apple.
 - **Formatos por configuración.** Los presets y el formato personalizado usan la misma estructura (`MatchFormat`), sin caminos especiales por modalidad.
-- **Los errores de datos se muestran.** Si un partido guardado no se puede decodificar, la app lo informa en lugar de reemplazarlo por uno vacío; los fallos al guardar o exportar generan un aviso.
+- **Los errores de datos se muestran.** Si un partido guardado no se puede decodificar, la app lo informa en lugar de reemplazarlo por uno vacío; los fallos al escribir en la base local o al exportar generan un aviso.
 - **Cero dependencias y cero red en ejecución.** XcodeGen se usa solo en desarrollo.
 
 Más detalle en [arquitectura](docs/architecture.md), [reglas de scoring](docs/scoring-rules.md) y [especificación de producto](docs/product-spec.md).
@@ -96,9 +96,9 @@ Si se modifica `App/project.yml`, regenerar el proyecto con `xcodegen generate` 
 - Pendiente: las estadísticas por jugador en dobles se calculan pero no se muestran; un partido terminado reabierto desde la lista no permite editar puntos; falta una revisión completa de accesibilidad (Dynamic Type y VoiceOver).
 - La bitácora con errores encontrados, correcciones y límites conocidos está en [progreso](docs/progress.md), y la estrategia de pruebas en [testing](docs/testing.md).
 
-## Uso de IA
+## Cómo se hizo
 
-El proyecto se desarrolló con asistencia de IA: los commits figuran con Claude como coautor.
+Lo desarrolló Nicolas Delorte, estudiante de Ingeniería en Sistemas (UTN FRBA), con asistencia de IA: los commits figuran con Claude como coautor.
 
 ## Licencia
 

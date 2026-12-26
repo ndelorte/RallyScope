@@ -2,6 +2,10 @@
 
 Last updated: 2026-09-15 (session 3 — hardening sprint, complete)
 
+> **Note (2026-12-25):** GitHub Actions has since run successfully on this
+> repo (last nightly iOS run seen: 2026-11-15). Statements below saying CI has
+> not run yet describe the state on 2026-09-15.
+
 ## GOAL
 
 Build RallyScope, a native iPhone tennis scoring app, to the Definition of
